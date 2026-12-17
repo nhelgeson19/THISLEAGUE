@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "name": "Courtyard House",
+    "units": "meters",
+    "axes": "+x east, +y north, +z up; z=0 is finished floor",
+    "notes": "Single source of truth. Walls are axis-aligned rectangles [x0, y0, x1, y1]. Opening ranges are absolute coordinates along the wall's long axis (x for E-W walls, y for N-S walls)."
+  },
+
+  "levels": {
+    "floor_z": 0.0,
+    "slab_thickness": 0.35,
+    "wall_top": 3.05
+  },
+
+  "roof": {
+    "z_bottom": 3.05,
+    "thickness": 0.32,
+    "fascia_height": 0.32,
+    "outline": [[-0.9, 7.5], [19.2, 7.5], [19.2, -12.0], [9.9, -12.0], [9.9, -1.8], [-0.9, -1.8]],
+    "overhangs": {"north": 0.9, "east": 0.6, "wing_south": 0.6, "wing_west_garden": 1.2, "bar_south_garden": 1.8, "west": 0.9}
+  },
+
+  "walls": [
+    {"id": "ext_n",        "kind": "exterior", "rect": [0.0, 6.3, 18.6, 6.6]},
+    {"id": "ext_s_bar",    "kind": "exterior", "rect": [0.0, 0.0, 11.4, 0.3]},
+    {"id": "ext_w",        "kind": "exterior", "rect": [0.0, 0.3, 0.3, 6.3]},
+    {"id": "ext_e",        "kind": "exterior", "rect": [18.3, -11.1, 18.6, 6.3]},
+    {"id": "ext_w_wing",   "kind": "exterior", "rect": [11.1, -11.1, 11.4, 0.0]},
+    {"id": "ext_s_wing",   "kind": "exterior", "rect": [11.1, -11.4, 18.6, -11.1]},
+
+    {"id": "int_west_e",   "kind": "interior", "rect": [3.9, 0.3, 4.02, 6.3]},
+    {"id": "int_office_n", "kind": "interior", "rect": [0.3, 3.9, 3.9, 4.02]},
+    {"id": "int_knuckle",  "kind": "interior", "rect": [11.4, 0.18, 18.3, 0.3]},
+    {"id": "int_corr_w",   "kind": "interior", "rect": [14.78, -7.02, 14.9, 0.18]},
+    {"id": "int_corr_e",   "kind": "interior", "rect": [16.0, -11.1, 16.12, 0.18]},
+    {"id": "int_bed23",    "kind": "interior", "rect": [11.4, -3.42, 14.78, -3.3]},
+    {"id": "int_bed3_pri", "kind": "interior", "rect": [11.4, -7.14, 16.0, -7.02]},
+    {"id": "int_bath2_s",  "kind": "interior", "rect": [16.12, -2.82, 18.3, -2.7]},
+    {"id": "int_mech_s",   "kind": "interior", "rect": [16.12, -4.52, 18.3, -4.4]},
+    {"id": "int_closet_s", "kind": "interior", "rect": [16.12, -6.2, 18.3, -6.08]}
+  ],
+
+  "openings": [
+    {"id": "front_door",   "wall": "ext_n",      "type": "door",   "range": [4.6, 5.8],    "sill": 0.0,  "head": 2.6,  "swing_into": "great_room", "hinge": "min", "leaf": "oak"},
+    {"id": "laundry_win",  "wall": "ext_n",      "type": "window", "range": [1.2, 2.8],    "sill": 1.5,  "head": 2.6,  "panels": 1},
+    {"id": "clerestory",   "wall": "ext_n",      "type": "window", "range": [6.6, 11.8],   "sill": 2.1,  "head": 2.8,  "panels": 4},
+    {"id": "kitchen_win",  "wall": "ext_n",      "type": "window", "range": [13.2, 16.6],  "sill": 1.05, "head": 2.8,  "panels": 2},
+    {"id": "office_s",     "wall": "ext_s_bar",  "type": "window", "range": [0.8, 3.4],    "sill": 0.5,  "head": 3.0,  "panels": 2},
+    {"id": "glass_wall",   "wall": "ext_s_bar",  "type": "slider", "range": [4.4, 10.8],   "sill": 0.0,  "head": 3.0,  "panels": 4},
+    {"id": "office_w",     "wall": "ext_w",      "type": "window", "range": [1.0, 3.0],    "sill": 0.75, "head": 2.7,  "panels": 1},
+    {"id": "kitchen_e",    "wall": "ext_e",      "type": "window", "range": [0.9, 2.7],    "sill": 0.9,  "head": 2.8,  "panels": 1},
+    {"id": "bath2_e",      "wall": "ext_e",      "type": "window", "range": [-1.9, -0.7],  "sill": 1.6,  "head": 2.5,  "panels": 1},
+    {"id": "pbath_e",      "wall": "ext_e",      "type": "window", "range": [-10.4, -7.4], "sill": 1.6,  "head": 2.5,  "panels": 2},
+    {"id": "bed2_w",       "wall": "ext_w_wing", "type": "window", "range": [-2.6, -0.8],  "sill": 0.0,  "head": 2.75, "panels": 1},
+    {"id": "bed3_w",       "wall": "ext_w_wing", "type": "window", "range": [-6.2, -4.4],  "sill": 0.0,  "head": 2.75, "panels": 1},
+    {"id": "primary_w",    "wall": "ext_w_wing", "type": "slider", "range": [-10.5, -7.8], "sill": 0.0,  "head": 2.75, "panels": 2},
+    {"id": "primary_s",    "wall": "ext_s_wing", "type": "window", "range": [12.2, 14.6],  "sill": 0.6,  "head": 2.75, "panels": 2},
+    {"id": "pbath_s",      "wall": "ext_s_wing", "type": "window", "range": [16.6, 17.9],  "sill": 1.6,  "head": 2.5,  "panels": 1},
+
+    {"id": "office_door",  "wall": "int_west_e",   "type": "door",    "range": [2.8, 3.7],    "sill": 0.0, "head": 2.1,  "swing_into": "office",       "hinge": "max"},
+    {"id": "laundry_door", "wall": "int_west_e",   "type": "door",    "range": [4.4, 5.2],    "sill": 0.0, "head": 2.1,  "swing_into": "laundry",      "hinge": "min"},
+    {"id": "corridor_gap", "wall": "int_knuckle",  "type": "opening", "range": [14.9, 16.0],  "sill": 0.0, "head": 2.75},
+    {"id": "bed2_door",    "wall": "int_corr_w",   "type": "door",    "range": [-1.3, -0.4],  "sill": 0.0, "head": 2.1,  "swing_into": "bed2",         "hinge": "max"},
+    {"id": "bed3_door",    "wall": "int_corr_w",   "type": "door",    "range": [-6.9, -6.0],  "sill": 0.0, "head": 2.1,  "swing_into": "bed3",         "hinge": "min"},
+    {"id": "primary_door", "wall": "int_bed3_pri", "type": "door",    "range": [15.0, 15.9],  "sill": 0.0, "head": 2.1,  "swing_into": "primary",      "hinge": "max"},
+    {"id": "bath2_door",   "wall": "int_corr_e",   "type": "door",    "range": [-1.6, -0.8],  "sill": 0.0, "head": 2.1,  "swing_into": "bath2",        "hinge": "max"},
+    {"id": "mech_door",    "wall": "int_corr_e",   "type": "door",    "range": [-4.0, -3.2],  "sill": 0.0, "head": 2.1,  "swing_into": "mech",         "hinge": "min"},
+    {"id": "pbath_door",   "wall": "int_corr_e",   "type": "door",    "range": [-9.0, -8.2],  "sill": 0.0, "head": 2.1,  "swing_into": "primary_bath", "hinge": "max"},
+    {"id": "closet_gap",   "wall": "int_closet_s", "type": "opening", "range": [16.3, 17.1],  "sill": 0.0, "head": 2.1}
+  ],
+
+  "rooms": [
+    {"id": "great_room",     "name": "Kitchen / Dining / Living", "poly": [[4.02, 0.3], [18.3, 0.3], [18.3, 6.3], [4.02, 6.3]],      "ceiling": 3.0},
+    {"id": "office",         "name": "Office",          "poly": [[0.3, 0.3], [3.9, 0.3], [3.9, 3.9], [0.3, 3.9]],                    "ceiling": 3.0},
+    {"id": "laundry",        "name": "Laundry / Mud",   "poly": [[0.3, 4.02], [3.9, 4.02], [3.9, 6.3], [0.3, 6.3]],                  "ceiling": 2.75},
+    {"id": "corridor",       "name": "Hall",            "poly": [[14.9, -7.02], [16.0, -7.02], [16.0, 0.18], [14.9, 0.18]],          "ceiling": 2.75},
+    {"id": "bed2",           "name": "Bedroom 2",       "poly": [[11.4, -3.3], [14.78, -3.3], [14.78, 0.18], [11.4, 0.18]],          "ceiling": 2.75},
+    {"id": "bed3",           "name": "Bedroom 3",       "poly": [[11.4, -7.02], [14.78, -7.02], [14.78, -3.42], [11.4, -3.42]],      "ceiling": 2.75},
+    {"id": "primary",        "name": "Primary Bedroom", "poly": [[11.4, -11.1], [16.0, -11.1], [16.0, -7.14], [11.4, -7.14]],        "ceiling": 2.75},
+    {"id": "bath2",          "name": "Bath 2",          "poly": [[16.12, -2.7], [18.3, -2.7], [18.3, 0.18], [16.12, 0.18]],          "ceiling": 2.75},
+    {"id": "mech",           "name": "Mech / Linen",    "poly": [[16.12, -4.4], [18.3, -4.4], [18.3, -2.82], [16.12, -2.82]],        "ceiling": 2.75},
+    {"id": "primary_closet", "name": "Closet",          "poly": [[16.12, -6.08], [18.3, -6.08], [18.3, -4.52], [16.12, -4.52]],      "ceiling": 2.75},
+    {"id": "primary_bath",   "name": "Primary Bath",    "poly": [[16.12, -11.1], [18.3, -11.1], [18.3, -6.2], [16.12, -6.2]],        "ceiling": 2.75}
+  ],
+
+  "site": {
+    "lot": [-8.0, -18.0, 27.0, 15.0],
+    "ground_z": -0.08,
+    "sidewalk": [-60.0, 15.0, 80.0, 16.6],
+    "street": [-60.0, 16.6, 80.0, 24.0],
+    "garden_walls": [
+      {"id": "gw_w", "rect": [0.0, -13.5, 0.25, 0.0],     "height": 2.1},
+      {"id": "gw_s", "rect": [0.0, -13.75, 18.6, -13.5],  "height": 2.1},
+      {"id": "gw_e", "rect": [18.35, -13.5, 18.6, -11.4], "height": 2.1}
+    ],
+    "gates": [
+      {"id": "garden_gate", "wall": "gw_w", "range": [-2.6, -1.6], "head": 2.1}
+    ],
+    "garden_area": [[0.25, -13.5], [18.35, -13.5], [18.35, -11.4], [11.1, -11.4], [11.1, 0.0], [0.25, 0.0]],
+    "surfaces": [
+      {"id": "terrace",    "material": "concrete_paver", "top": -0.02, "poly": [[0.25, 0.0], [0.25, -4.0], [9.9, -4.0], [9.9, -11.4], [11.1, -11.4], [11.1, 0.0]]},
+      {"id": "entry_walk", "material": "concrete_paver", "top": -0.02, "poly": [[4.5, 6.6], [5.9, 6.6], [5.9, 15.0], [4.5, 15.0]]},
+      {"id": "front_gravel", "material": "gravel",       "top": -0.06, "poly": [[-0.9, 6.6], [19.2, 6.6], [19.2, 8.2], [-0.9, 8.2]]}
+    ],
+    "gravel_top": -0.06,
+    "planting_beds": [
+      {"id": "bed_w",     "rect": [0.25, -12.0, 2.4, -4.0],    "top": -0.05, "mix": {"grass": 0.55, "fern": 0.45}, "density": 7.0},
+      {"id": "bed_s",     "rect": [0.25, -13.5, 11.1, -12.0],  "top": -0.05, "mix": {"grass": 0.7, "fern": 0.3},  "density": 7.0},
+      {"id": "bed_c",     "rect": [5.0, -9.2, 8.4, -6.2],      "top": -0.05, "mix": {"grass": 0.35, "fern": 0.65}, "density": 6.0},
+      {"id": "bed_strip", "rect": [11.1, -13.5, 18.35, -12.1], "top": -0.05, "mix": {"grass": 0.4, "fern": 0.6},  "density": 6.0},
+      {"id": "front_meadow_w", "rect": [-6.5, 8.2, 4.2, 14.6],  "top": -0.06, "mix": {"grass": 0.9, "fern": 0.1}, "density": 4.0},
+      {"id": "front_meadow_e", "rect": [6.2, 8.2, 25.5, 14.6],  "top": -0.06, "mix": {"grass": 0.9, "fern": 0.1}, "density": 4.0}
+    ],
+    "trees": [
+      {"id": "T1", "pos": [1.3, -6.4],  "height": 6.0, "spread": 4.0, "trunks": 4, "seed": 11},
+      {"id": "T2", "pos": [6.6, -7.7],  "height": 6.8, "spread": 4.6, "trunks": 5, "seed": 22},
+      {"id": "T3", "pos": [7.6, -12.6], "height": 5.4, "spread": 3.8, "trunks": 3, "seed": 33},
+      {"id": "T5", "pos": [1.0, 11.0],  "height": 7.5, "spread": 5.0, "trunks": 3, "seed": 55},
+      {"id": "T6", "pos": [16.0, 11.5], "height": 6.5, "spread": 4.5, "trunks": 4, "seed": 66}
+    ],
+    "boulders": [
+      {"id": "B1", "pos": [2.9, -9.4],  "size": 0.7, "seed": 1},
+      {"id": "B2", "pos": [8.9, -7.0],  "size": 0.5, "seed": 2},
+      {"id": "B3", "pos": [3.4, -12.9], "size": 0.45, "seed": 3}
+    ],
+    "context_trees": {"count": 26, "ring": [-20.0, -30.0, 40.0, 30.0], "seed": 7}
+  },
+
+  "sun": {
+    "golden": {"azimuth_deg": 250.0, "elevation_deg": 10.0, "note": "late October, ~5 pm, Bay Area"},
+    "dusk":   {"azimuth_deg": 258.0, "elevation_deg": -2.5}
+  }
+}
