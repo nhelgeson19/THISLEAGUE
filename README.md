@@ -76,3 +76,24 @@ iterated by inspecting the renders and a geometry check.
   mullion shadows land on the kitchen floor. That shows the glass shader passes shadow rays without
   caustic noise. The ground is still a flat placeholder, and in the north elevation its edge shows
   as a heavy black band. Each preview renders in 3–13 s at 640×360 and 24 spp.
+
+### Phase 3 — materials, sun and sky
+- `scripts/materials.py` is fully procedural and driven by world or object coordinates, so it needs
+  no UVs or downloads. It covers warm white plaster (trowel noise plus fine bump), polished concrete
+  (mottling, exposed aggregate specks, faint saw-cut joints, light coat), rift white oak (straight
+  grain, ray fleck), an oak-plank soffit with per-board tint and shadow gaps, dark bronze, gravel
+  (Voronoi stones with dark crevices), running-bond concrete pavers, asphalt and summer-dry ground.
+- Glass uses Glass BSDF for camera and glossy rays and Transparent for shadow and diffuse rays. Sun
+  patches come out crisp without caustic noise. Cycles light portals sit in every exterior opening
+  over 1.2 m².
+- `scripts/lighting.py` uses the Multiple Scattering sky with its disc off, plus a sun lamp. I
+  confirmed that the sky node's `sun_rotation` equals compass azimuth by rendering a pole's shadow.
+  I A/B-tested three settings on three cameras and kept a 2700 K sun at 5.2 W/m², sky at 0.26,
+  aerosol 3.0 (haze) and a 7000 K white balance. The sun sits at azimuth 249° and elevation 10°.
+  Interior cameras carry +0.8 to +0.9 EV in the spec.
+- What I saw: the first pass looked like noon in a pale blue haze. After tuning, the wing's west face
+  glows amber, the soffit planks read as wood, and long mullion shadows cross the floor. The north
+  elevation's black band came from looking through the 30 cm ground box. The ground is now 6 m deep
+  and reads as a solid poché.
+- Open issue: at 10° the west garden wall shades almost the whole garden floor. Facades, the upper
+  glass and the future tree canopies get sun. I'm keeping it and judging again once there are plants.

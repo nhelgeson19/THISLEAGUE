@@ -129,17 +129,18 @@
   "cameras": {
     "approach":      {"pos": [-7.6, 15.2, 1.6],   "target": [5.5, 3.0, 1.6],    "lens": 26, "level": true, "shift_y": 0.08},
     "garden_glass":  {"pos": [3.4, -11.4, 1.55],  "target": [8.0, -0.5, 1.6],   "lens": 22, "level": true, "shift_y": 0.06},
-    "living_out":    {"pos": [4.7, 5.7, 1.45],    "target": [9.8, -3.5, 1.2],   "lens": 20, "level": true, "shift_y": -0.02},
-    "kitchen":       {"pos": [8.4, 1.2, 1.5],     "target": [15.2, 5.2, 1.2],   "lens": 22, "level": true, "shift_y": -0.02},
-    "primary_bed":   {"pos": [15.55, -10.65, 1.4], "target": [11.8, -7.6, 1.0], "lens": 18, "level": true, "shift_y": -0.03},
+    "living_out":    {"pos": [4.7, 5.7, 1.45],    "target": [9.8, -3.5, 1.2],   "lens": 20, "level": true, "shift_y": -0.02, "exposure": 0.8},
+    "kitchen":       {"pos": [8.4, 1.2, 1.5],     "target": [15.2, 5.2, 1.2],   "lens": 22, "level": true, "shift_y": -0.02, "exposure": 0.8},
+    "primary_bed":   {"pos": [15.55, -10.65, 1.4], "target": [11.8, -7.6, 1.0], "lens": 18, "level": true, "shift_y": -0.03, "exposure": 0.9},
     "dusk_exterior": {"pos": [1.1, -13.0, 1.7],   "target": [9.2, -1.2, 1.9],   "lens": 20, "level": true, "shift_y": 0.07},
+    "detail_corner": {"pos": [8.2, -3.4, 1.5],   "target": [10.6, -0.4, 2.6],  "lens": 30, "level": false},
     "top":           {"ortho": true, "pos": [9.3, -3.5, 40.0], "target": [9.3, -3.5, 0.0], "ortho_scale": 36.0, "aspect": "1:1"},
     "elev_north":    {"ortho": true, "pos": [9.3, 45.0, 2.0],  "target": [9.3, 0.0, 2.0],  "ortho_scale": 24.0},
     "elev_east":     {"ortho": true, "pos": [50.0, -2.4, 2.0], "target": [0.0, -2.4, 2.0], "ortho_scale": 24.0}
   },
 
   "sun": {
-    "golden": {"azimuth_deg": 250.0, "elevation_deg": 10.0, "note": "late October, ~5 pm, Bay Area"},
+    "golden": {"azimuth_deg": 249.0, "elevation_deg": 10.0, "note": "late October, ~5 pm, Bay Area"},
     "dusk":   {"azimuth_deg": 258.0, "elevation_deg": -2.5}
   }
 }

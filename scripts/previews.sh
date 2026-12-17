@@ -12,5 +12,5 @@ for c in $CAMS; do
   "$PY" "$ROOT/scripts/render.py" --camera "$c" --res 640x360 --samples "$SPP" --out "$OUT/$c.png" 2>&1 | grep -E "^rendered|Error|error" 
 done
 "$PY" "$ROOT/scripts/render.py" --camera top --res 720x720 --samples 16 --hide roof,ceilings --out "$OUT/top_noroof.png" 2>&1 | grep -E "^rendered|Error"
-"$PY" "$ROOT/scripts/render.py" --camera elev_north --res 640x360 --samples 16 --out "$OUT/elev_north.png" 2>&1 | grep -E "^rendered|Error"
+"$PY" "$ROOT/scripts/render.py" --camera elev_north --res 640x360 --samples 16 --hide street --out "$OUT/elev_north.png" 2>&1 | grep -E "^rendered|Error"
 echo PREVIEWS_DONE

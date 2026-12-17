@@ -21,6 +21,7 @@ HIDE_GROUPS = {
     "ceilings": lambda o: o.get("hv_kind") == "ceiling",
     "garden_walls": lambda o: o.get("hv_kind") in ("garden_wall", "gate"),
     "context": lambda o: o.get("hv_kind") in ("context_tree",),
+    "street": lambda o: o.name in ("Street", "Sidewalk"),
 }
 
 
@@ -67,8 +68,11 @@ def setup(a):
         for o in bpy.data.objects:
             if test(o):
                 o.hide_render = True
+    spec_cam = S.load_spec()["cameras"].get(a.camera, {})
     if a.exposure is not None:
         sc.view_settings.exposure = a.exposure
+    elif "exposure" in spec_cam:
+        sc.view_settings.exposure += spec_cam["exposure"]
     return sc
 
 

@@ -7,13 +7,13 @@ import bl_util as U
 def build_ground(spec, mats, col):
     site = spec["site"]
     gz = site["ground_z"]
-    g = U.box("Ground", -120, -120, gz - 0.3, 140, 140, gz, col, mats["ground"])
+    g = U.box("Ground", -120, -120, gz - 6.0, 140, 140, gz, col, mats["ground"])  # deep: reads as solid poché in elevations
     U.tag(g, "ground")
     st = site["street"]
-    s = U.box("Street", st[0], st[1], gz - 0.1, st[2], st[3], gz + 0.005, col, mats["paver"])
+    s = U.box("Street", st[0], st[1], gz - 0.1, st[2], st[3], gz + 0.005, col, mats["asphalt"])
     U.tag(s, "surface")
     sw = site["sidewalk"]
-    w = U.box("Sidewalk", sw[0], sw[1], gz - 0.1, sw[2], sw[3], gz + 0.04, col, mats["paver"])
+    w = U.box("Sidewalk", sw[0], sw[1], gz - 0.1, sw[2], sw[3], gz + 0.04, col, mats["sidewalk"])
     U.tag(w, "surface")
     for srf in site["surfaces"]:
         top = srf["top"]
