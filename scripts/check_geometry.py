@@ -109,6 +109,23 @@ def ray_all(bvh, origin, direction, maxd):
     return hits
 
 
+def _first_upward_hit(bvh, start, maxd):
+    """First upward-facing surface below `start`. Hits on downward-facing faces are skipped: they
+    mean the probe started inside a closed mesh (e.g. under a table top with little clearance)."""
+    o = Vector(start)
+    d = Vector((0, 0, -1))
+    left = maxd
+    while left > 0:
+        loc, nrm, _, dist = bvh.ray_cast(o, d, left)
+        if loc is None:
+            return None
+        if nrm.z > 0.1:
+            return loc
+        left -= dist + 1e-4
+        o = loc + d * 1e-4
+    return None
+
+
 # ---------------------------------------------------------------------------------------------
 def check_support(items, rep):
     by_kind = {}
@@ -132,7 +149,7 @@ def check_support(items, rep):
             for s in cands:
                 if not (s.lo[0] - 0.01 <= px <= s.hi[0] + 0.01 and s.lo[1] - 0.01 <= py <= s.hi[1] + 0.01):
                     continue
-                loc, _, _, _ = s.bvh().ray_cast(start, Vector((0, 0, -1)), 3.0)
+                loc = _first_upward_hit(s.bvh(), start, 3.0)
                 if loc is not None and (best is None or loc.z > best[0]):
                     best = (loc.z, s.name)
         tol_sunk = float(it.props.get("hv_sink_ok", 0.03))

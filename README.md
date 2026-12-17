@@ -125,3 +125,55 @@ iterated by inspecting the renders and a geometry check.
 - As predicted in phase 3, the 10° sun leaves the garden floor in cool shade while the canopies,
   the wing's west face and the upper glass catch warm light. It reads like a real late-October
   garden, so I'm keeping it.
+
+### Phase 5 — interior furnishing
+- What changed: `spec/house.json` now has a `furniture` list (48 pieces, each with type, room,
+  position, size and rotation) and a `lights` block. `scripts/furniture.py` builds every piece
+  parametrically in a local frame and places it from the spec.
+  - Living: sofa, two oak-and-leather lounge chairs, coffee table, side table, floor lamp,
+    credenza with a lamp, art, an olive in a terracotta pot.
+  - Dining: table with six chairs, three opal globe pendants, a bowl of lemons.
+  - Kitchen: a 0.92 m oak-and-quartzite run with an undermount sink and bronze faucet under the
+    window, open shelves, and tall units with an oven and fridge that run up to a plaster bulkhead.
+    A waterfall island with an induction top, three stools and three bronze cylinder pendants.
+  - Office: desk, chair, desk lamp, a 2.4 m bookshelf with procedurally filled books (standing
+    rows, leaning books, stacks, ceramics).
+  - Bedrooms: three beds with duvets, pillows and throws, nightstands with lamps, a bench, a
+    dresser and a lounge chair in the primary. Built-in wardrobes run floor to ceiling on the
+    shared wall between bedrooms 2 and 3.
+  - Baths and utility: a tub, vanities with mirrors, toilets, a glass-screened shower, a laundry
+    pair and a water heater.
+  - Lighting fixtures: recessed downlights in each room on a 2.2 m grid, plus 12 soffit
+    downlights under the overhangs.
+- Lights are spec-driven and switchable. Every lamp, pendant and downlight has a light object
+  and an emissive material. `render.py --lights all|none|pendant,lamp,can,soffit[@level]` turns
+  groups on and dims them. Cameras can carry a default, and `--light dusk` turns everything on.
+  All lights are 3000 K.
+- The floor plan now draws furniture footprints: rugs dashed, plants as circles, beds with
+  pillows and throw, the sink in the kitchen run, the shower glass. Room labels moved to clear
+  floor via `label_at` in the spec.
+- What the renders showed, and the fixes:
+  1. The first living-room camera stood behind the sofa, which filled a quarter of the frame. The
+     kitchen camera looked across the dining table, and the globes covered the kitchen window.
+     Both cameras moved. The living camera now looks straight out over the sofa, centred on the
+     glass wall. The kitchen camera now frames the island, the run and the tall units.
+  2. At 10° sun the north-facing kitchen and the deep living room are dim. Lamps at full power
+     turned both rooms saturated orange, because 2700 K sources sit under the golden preset's
+     7000 K white balance. I settled on lamps and pendants at 15 % and 3000 K with +1.3 EV for
+     the two interior heroes. The primary bedroom gets direct sun through the west slider and
+     needs no lamps.
+  3. The fiddle-leaf fig read as a conifer because its leaves were too upright. They now sit at
+     12–42° on short petioles.
+  4. The furniture oak showed zebra stripes on large panels, so I lowered the grain contrast.
+  5. The olive was too sparse, so it got denser sprays. At preview size it still reads more
+     like a generic potted tree than an olive.
+- Checks: the checker found a fridge handle running into the end of the counter (I shortened the
+  run 5 cm), a shower arm 5 mm into the wall, and the pendant globes flagged against their own
+  canopies (now parented). It also flagged one false positive. Under the coffee table the shelf
+  has only 23 cm of clearance, so the support probe started inside the table top. The probe now
+  skips downward-facing hits. Before the first build I also checked clearances by hand and moved
+  four things: a nightstand inside a door swing, a downlight that would have landed inside a
+  wardrobe, a vanity mirror covering the bath window, and a primary-bedroom fig crowding the slider
+  (dropped).
+  Result: 1,687 objects, 0 issues, 0.00 % plan mismatch.
+- Previews take 21–35 s each at 640×360 and 24–32 spp. The dusk preview takes 26 s with 69 lights.

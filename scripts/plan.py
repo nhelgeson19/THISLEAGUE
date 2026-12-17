@@ -52,6 +52,75 @@ def dim_line(ax, p0, p1, offset, text=None, side=1, fs=7):
                 ha="left" if offset > 0 else "right", va="center", rotation=90)
 
 
+FURN_FC, FURN_EC = "#e8e3d9", "#8f897e"
+
+
+def _orect(ax, cx, cy, w, d, rot, **kw):
+    """Rectangle of w x d centred on (cx, cy), rotated rot degrees."""
+    a = math.radians(rot)
+    ca, sa = math.cos(a), math.sin(a)
+    pts = [(cx + x * ca - y * sa, cy + x * sa + y * ca) for x, y in
+           ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+    ax.add_patch(Polygon(pts, closed=True, **kw))
+
+
+def _local(f, x, y):
+    a = math.radians(f.get("rot", 0))
+    px, py = f["pos"]
+    return px + x * math.cos(a) - y * math.sin(a), py + x * math.sin(a) + y * math.cos(a)
+
+
+def draw_furniture(ax, spec):
+    """Interior furniture footprints from spec['furniture'] (rugs dashed, plants as circles)."""
+    kw = dict(fc=FURN_FC, ec=FURN_EC, lw=0.35)
+    for f in spec.get("furniture", []):
+        t = f["type"]
+        x, y = f["pos"]
+        w, d = f["size"][0], f["size"][1]
+        rot = f.get("rot", 0)
+        if t in ("pendants", "art", "water_heater"):
+            continue
+        if t == "rug":
+            _orect(ax, x, y, w, d, rot, fc="#f1ede5", ec="#b7afa2", lw=0.4, ls=(0, (2, 1.5)), zorder=1.1)
+        elif t in ("potted_tree", "potted_plant"):
+            ax.add_patch(Circle((x, y), w / 2, fc="none", ec="#7d8f62", lw=0.4, zorder=1.3))
+            ax.add_patch(Circle((x, y), w * (1.3 if t == "potted_tree" else 0.75), fc="#c9d6b4", ec="none",
+                                alpha=0.5, zorder=1.25))
+        elif t in ("side_table", "floor_lamp"):
+            ax.add_patch(Circle((x, y), w / 2, zorder=1.3, **kw))
+        elif t == "stools":
+            n = f.get("count", 3)
+            for i in range(n):
+                sx, sy = _local(f, -w / 2 + w * (i + 0.5) / n, 0)
+                ax.add_patch(Circle((sx, sy), 0.18, zorder=1.3, **kw))
+        elif t == "dining_table":
+            _orect(ax, x, y, w, d, rot, zorder=1.3, **kw)
+            per = f.get("chairs", 6) // 2
+            for i in range(per):
+                cx = -w / 2 + w * (i + 0.5) / per
+                for side in (-1, 1):
+                    px, py = _local(f, cx, side * (d / 2 + 0.12))
+                    _orect(ax, px, py, 0.46, 0.46, rot, zorder=1.2, **kw)
+        elif t == "bed":
+            _orect(ax, x, y, w, d, rot, zorder=1.3, **kw)
+            pw = (w - 0.12) / 2
+            for s in (-1, 1):
+                px, py = _local(f, s * (pw / 2 + 0.02), d / 2 - 0.3)
+                _orect(ax, px, py, pw - 0.04, 0.32, rot, fc="#f8f6f1", ec=FURN_EC, lw=0.3, zorder=1.35)
+            px, py = _local(f, 0, -d / 2 + 0.46)
+            _orect(ax, px, py, w + 0.08, 0.48, rot, fc="#d9cfc0", ec=FURN_EC, lw=0.3, zorder=1.35)
+        elif t in ("kitchen_run", "island", "vanity", "laundry", "tall_units", "wardrobe", "shower"):
+            _orect(ax, x, y, w, d, rot, fc="#dedad2", ec=FURN_EC, lw=0.4, zorder=1.3)
+            if t == "kitchen_run" and "sink_x" in f:
+                sx, sy = _local(f, f["sink_x"] - x, 0)
+                _orect(ax, sx, sy, 0.76, 0.42, rot, fc="#f4f3f0", ec=FURN_EC, lw=0.3, zorder=1.35)
+            if t == "shower":
+                px, py = _local(f, -0.31, -d / 2 + 0.035)
+                _orect(ax, px, py, w - 0.62, 0.02, rot, fc=GLASS, ec="none", zorder=1.36)
+        else:
+            _orect(ax, x, y, w, d, rot, zorder=1.3, **kw)
+
+
 def draw(spec, out_base):
     walls = S.by_id(spec["walls"])
     site = spec["site"]
@@ -99,6 +168,7 @@ def draw(spec, out_base):
     # ---- rooms: floor tint + labels ------------------------------------------------------
     for r in spec["rooms"]:
         ax.add_patch(Polygon(r["poly"], closed=True, fc="#f7f6f3", ec="none"))
+    draw_furniture(ax, spec)
     # ---- walls with openings cut ---------------------------------------------------------
     for w in spec["walls"]:
         ops = S.wall_openings(spec, w["id"])
@@ -148,16 +218,19 @@ def draw(spec, out_base):
         w, h = bx1 - bx0, by1 - by0
         narrow = min(w, h) < 2.4
         label = r["name"].upper()
-        if r["id"] == "great_room":
-            cx, cy = 8.0, 3.3
+        if "label_at" in r:
+            cx, cy = r["label_at"]
         rot = 90 if (narrow and h > 2.5 * w) else 0
         if rot:
             ax.text(cx, cy, f"{label}  {a:.1f} m²", fontsize=5.5, ha="center", va="center", color=TXT, rotation=90, weight="bold")
             continue
         fs = (5.2, 4.8, 4.5) if narrow else (8, 6.5, 6)
-        ax.text(cx, cy + 0.18, label, fontsize=fs[0], ha="center", va="bottom", color=TXT, weight="bold")
-        ax.text(cx, cy + 0.05, f"{a:.1f} m²" + ("" if narrow else f"  ({a * S.SQFT_PER_M2:.0f} sf)"), fontsize=fs[1], ha="center", va="top", color="#555")
-        ax.text(cx, cy - 0.32, f"{w:.2f} × {h:.2f}" + ("" if narrow else f"   clg {r['ceiling']:.2f}"), fontsize=fs[2], ha="center", va="top", color="#777")
+        if spec.get("furniture"):
+            bw = max(1.3, 0.13 * len(label) * fs[0] / 8) if not narrow else 1.5
+            ax.add_patch(Rectangle((cx - bw / 2, cy - 0.62), bw, 1.05, fc="#f7f6f3", ec="none", alpha=0.82, zorder=2.5))
+        ax.text(cx, cy + 0.18, label, fontsize=fs[0], zorder=3, ha="center", va="bottom", color=TXT, weight="bold")
+        ax.text(cx, cy + 0.05, f"{a:.1f} m²" + ("" if narrow else f"  ({a * S.SQFT_PER_M2:.0f} sf)"), fontsize=fs[1], zorder=3, ha="center", va="top", color="#555")
+        ax.text(cx, cy - 0.32, f"{w:.2f} × {h:.2f}" + ("" if narrow else f"   clg {r['ceiling']:.2f}"), fontsize=fs[2], zorder=3, ha="center", va="top", color="#777")
 
     # garden labels
     ax.text(4.0, -5.2, "WALLED GARDEN · gravel", fontsize=8, ha="center", color="#6b6250", weight="bold")

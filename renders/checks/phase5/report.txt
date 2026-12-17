@@ -1,0 +1,10 @@
+objects checked: 1687
+support: 0
+intersections: 0
+openings: 0
+door_swing: 0
+normals: 0
+rooms: 0
+plan_mismatch_cells: 0
+wall section @1.0 m vs spec: 0.00% mismatch (0 interior cells)
+

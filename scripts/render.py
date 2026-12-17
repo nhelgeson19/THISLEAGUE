@@ -18,7 +18,7 @@ import spec_lib as S  # noqa: E402
 
 HIDE_GROUPS = {
     "roof": lambda o: o.get("hv_kind") == "roof",
-    "ceilings": lambda o: o.get("hv_kind") == "ceiling",
+    "ceilings": lambda o: o.get("hv_kind") in ("ceiling", "fixture"),
     "garden_walls": lambda o: o.get("hv_kind") in ("garden_wall", "gate"),
     "context": lambda o: o.get("hv_kind") in ("context_tree",),
     "street": lambda o: o.name in ("Street", "Sidewalk"),
@@ -35,13 +35,16 @@ def log(entry):
 def setup(a):
     bpy.ops.wm.open_mainfile(filepath=a.blend)
     sc = bpy.context.scene
+    spec_cam = S.load_spec()["cameras"].get(a.camera, {})
     if a.light:
         import lighting
         lighting.build(S.load_spec(), a.light)
+    lights = a.lights if a.lights is not None else ("all" if a.light == "dusk" else spec_cam.get("lights"))
+    if lights:
         try:
             import furniture
-            furniture.set_interior_lights(a.light == "dusk")
-        except (ImportError, AttributeError):
+            furniture.set_interior_lights(*furniture.parse_lights(lights))
+        except ImportError:
             pass
     cam = bpy.data.objects.get(f"CAM_{a.camera}")
     if cam is None:
@@ -68,7 +71,6 @@ def setup(a):
         for o in bpy.data.objects:
             if test(o):
                 o.hide_render = True
-    spec_cam = S.load_spec()["cameras"].get(a.camera, {})
     if a.exposure is not None:
         sc.view_settings.exposure = a.exposure
     elif "exposure" in spec_cam:
@@ -86,6 +88,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--light", default=None)
     ap.add_argument("--hide", default="")
+    ap.add_argument("--lights", default=None, help="artificial lights: all | none | pendant,lamp,can,soffit[@level]")
     ap.add_argument("--exposure", type=float, default=None)
     ap.add_argument("--time-limit", type=float, default=0)
     ap.add_argument("--no-denoise", action="store_true")
@@ -116,7 +119,8 @@ def main():
     bpy.ops.render.render(write_still=True)
     dt = time.time() - t
     print(f"rendered {a.camera} {a.res} {a.samples}spp in {dt:.1f}s -> {a.out}", flush=True)
-    log({"camera": a.camera, "res": a.res, "samples": a.samples, "light": a.light, "seconds": round(dt, 1), "out": a.out})
+    log({"camera": a.camera, "res": a.res, "samples": a.samples, "light": a.light, "lights": a.lights,
+         "seconds": round(dt, 1), "out": a.out})
 
 
 if __name__ == "__main__":
