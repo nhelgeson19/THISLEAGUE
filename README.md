@@ -55,3 +55,24 @@ iterated by inspecting the renders and a geometry check.
   cover the primary bath door. I moved tree T3 west and dropped a fourth tree from the strip south
   of the primary, because their canopies would have run into the roof overhang.
 - Circulation weak spot: the bedroom hall is 7.2 m long, 1.1 m wide and has no window.
+
+### Phase 2 — massing
+- `scripts/build_scene.py` rebuilds the scene from an empty file every run (about 1 s). Each wall
+  is a box with its openings removed by an exact boolean, so every opening is a real hole. The build
+  also makes the slab, a ceiling per room at that room's height, a roof slab with per-face materials
+  (membrane top, oak soffit, bronze fascia), bronze window frames, four-panel sliders on two tracks,
+  door leaves hinged as in the spec, and the garden walls with a slatted gate.
+- `scripts/check_geometry.py` checks support (floating or sunk), intersections, openings (probed
+  every 20 cm across sill, mid and head heights against *all* walls), 90° door swings, inverted
+  normals and furniture outside its room. It also compares a wall section at 1.0 m with the spec on a
+  4 cm grid. I tested it on a deliberately broken copy of the scene with a floating chair, a sofa in
+  a wall, a cabinet in a door swing, an inverted box, a tree through the roof and a plugged slider.
+  It flagged all six.
+- Result: 0 issues, and 0 mismatched interior cells between the model section and the spec
+  (`renders/checks/phase2/`). The walls were sunk 10 cm below grade at first, which the checker
+  flagged. That depth is intentional, a footing, so they now carry a tolerance.
+- From the previews (`renders/previews/phase2/`): the north bar and east wing read correctly from
+  the street and the garden, and the top view matches the plan room for room. Sun patches with
+  mullion shadows land on the kitchen floor. That shows the glass shader passes shadow rays without
+  caustic noise. The ground is still a flat placeholder, and in the north elevation its edge shows
+  as a heavy black band. Each preview renders in 3–13 s at 640×360 and 24 spp.

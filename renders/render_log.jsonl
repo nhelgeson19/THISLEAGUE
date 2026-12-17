@@ -1,0 +1,6 @@
+{"camera": "approach", "res": "640x360", "samples": 24, "light": null, "seconds": 6.5, "out": "/home/user/THISLEAGUE/renders/previews/phase2/approach.png"}
+{"camera": "garden_glass", "res": "640x360", "samples": 24, "light": null, "seconds": 9.5, "out": "/home/user/THISLEAGUE/renders/previews/phase2/garden_glass.png"}
+{"camera": "living_out", "res": "640x360", "samples": 24, "light": null, "seconds": 12.9, "out": "/home/user/THISLEAGUE/renders/previews/phase2/living_out.png"}
+{"camera": "kitchen", "res": "640x360", "samples": 24, "light": null, "seconds": 11.9, "out": "/home/user/THISLEAGUE/renders/previews/phase2/kitchen.png"}
+{"camera": "top", "res": "720x720", "samples": 16, "light": null, "seconds": 9.7, "out": "/home/user/THISLEAGUE/renders/previews/phase2/top_noroof.png"}
+{"camera": "elev_north", "res": "640x360", "samples": 16, "light": null, "seconds": 3.3, "out": "/home/user/THISLEAGUE/renders/previews/phase2/elev_north.png"}
