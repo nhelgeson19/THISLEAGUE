@@ -87,8 +87,8 @@ scripts/tour.sh                            # resumable tour frames + ffmpeg enco
 `render.py` takes `--camera` (any key of `spec['cameras']`, or `tour` in tour.blend), `--res`,
 `--samples`, `--noise` (adaptive threshold), `--out`, `--light golden|dusk`, `--lights
 all|none|pendant,lamp,can,soffit[@level]`, `--exposure`, `--hide roof,ceilings,...`,
-`--time-limit`, `--bounces d,g,t,tr` and `--frames a-b` (writes `frame_NNNN.png` into `--out`,
-skipping frames that exist, so an interrupted job resumes). `scene/house.blend` and
+`--time-limit`, `--bounces d,g,t,tr` and `--frames a-b[:step]` (writes `frame_NNNN.png` into
+`--out`, skipping frames that exist, so an interrupted job resumes). `scene/house.blend` and
 `scene/tour.blend` are about 19 MB each and committed. Any `.blend` that passes 50 MB is to be
 listed in `.gitignore` and regenerated with the two build scripts. There are no downloaded textures
 to regenerate: every material is procedural.
@@ -116,15 +116,33 @@ living-room still hit the 570 s limit a few samples short of 64.
 
 The six stills take 47.5 minutes in total. Quick previews (640×360, 16–32 spp) take 3–35 s each.
 
+**Tour:** the brief asked for a tour that renders in about 90 minutes, for example 10–15 s at
+24 fps and 1280×720. Measured steady-state cost of one frame (persistent data, so the scene loads
+once per 48-frame chunk):
+
+| Resolution | spp | Light paths (diffuse, glossy, transmission, transparent) | s/frame | Tour length in 90 min |
+|---|---|---|---|---|
+| 1280×720 | 16 | 4, 4, 8, 16 | 67–70 | ~3 s |
+| 960×540 | 16 | 4, 4, 8, 16 | 38 | ~6 s |
+| 960×540 | 12 | 2, 2, 4, 8 | 25 | ~9 s |
+| 960×540 | 10 | 2, 2, 4, 8 | 18–23 (street, interior, garden) | ~10 s |
+| **960×540** | **8** | **2, 2, 4, 8** | **~17** | **~13 s** |
+
+The tour uses the last row: 288 frames, 12.0 s at 24 fps, OIDN, 0.03 noise threshold, pendants on
+at 15 %. The final pass took 83 minutes, close to the 90-minute budget. Counting the stopped
+first pass (37 min) and the proxy (2 min), the tour used about two hours of rendering in all.
+
 ## Known issues
 
-Honest list, roughly in order of how much they show.
+Roughly in order of how much they show:
 
 1. **The tour is 960×540 at 8 spp, not 1280×720.** At 1280×720 and 16 spp a tour frame takes
    67–70 s on this 4-vCPU VM, so 90 minutes buys about 3 s of video. I kept 12 s of motion and
    paid for it with resolution, samples and shorter light paths (see "Render settings and times").
-   At 8 spp the denoiser smears reflections in the glass and leaves faint blotchy shading in dark
-   interior corners that shifts from frame to frame.
+   At 8 spp the denoiser smears reflections in the glass into soft blobs; the street-side windows
+   in the first second show it most. I compared consecutive frames at a few spots and saw no
+   blotches shifting between them, but I can't play the video at speed here, so judge the flicker
+   by eye.
 2. **Vegetation is procedural and stylized.** Poly Haven is blocked and I didn't use any other
    asset host, so every plant is generated. Leaves are flat cards. Up close the trees read as
    "good CG" rather than photographs, the grasses repeat, and the potted olive looks more like a
@@ -325,3 +343,35 @@ Honest list, roughly in order of how much they show.
      grazing angle. Doors now use the same `oak_grain` shader with vertical grain.
 - Checks: 1,806 objects, 0 issues in every category, 0.00 % section mismatch
   (`renders/checks/phase6/`). The top view matches the plan.
+
+### Phase 7 — camera tour
+- What changed: `spec['tour']` holds timed waypoints, timed look targets, an exposure curve and
+  the front-door opening. `scripts/build_tour.py` loads `scene/house.blend`, adds `CAM_tour` and
+  saves `scene/tour.blend`. The camera stays level at 1.55 m eye height (no pitch or roll, so
+  verticals stay vertical) with a 20 mm lens. Position and yaw both follow cubic Hermite splines
+  with Catmull-Rom tangents in time, and every frame is keyed, so playback doesn't depend on
+  Blender's interpolation. Exposure ramps from 0 EV outside to +1.3 EV in the great room and
+  +0.3 EV in the garden. The front door swings 88° open over t = 0.08–0.23, before the camera
+  reaches it at t = 0.29. The route runs from the street through the front door and the great room,
+  turns toward the kitchen, and goes out through the open glass panel into the garden.
+- `build_tour.py --report` measures the camera's distance to every mesh on every frame. The
+  closest approach is 0.54 m, to the front-door jambs at frames 74–81. An earlier route passed
+  0.23 m from the floor lamp and was moved.
+- Timing and the choice: one interior frame at 1280×720 and 16 spp took 67–70 s, so 90 minutes
+  buys about 3 s of video at that quality. I timed street, interior and garden frames at cheaper
+  settings (table in "Render settings and times") and chose 288 frames (12 s at 24 fps) at 960×540
+  and 8 spp with shorter light paths, at about 17 s a frame. The route is 22.5 m long. At 10 s the
+  camera would move at 2.25 m/s, and the fast pans without motion blur would judder more than
+  8 spp versus 10 spp shows. I posted these numbers in chat before starting.
+- What the frames showed, and the fixes:
+  1. The first full pass showed the open front-door leaf as corrugated horizontal stripes (see
+     phase 6, item 7). The floor lamp's shade blew out to a large white blob at +1.3 EV as the
+     camera passed it. I stopped that pass at frame 124, about 35 minutes of rendering.
+  2. Doors now have vertical-grain oak, and the tour runs pendants only (`pendant@0.15`).
+  3. Before restarting I rendered a proxy of the whole route (every 6th frame at 480×270 and
+     4 spp, two minutes) and reviewed it as one sheet, so a problem late in the route couldn't
+     cost a third full pass.
+- Final pass: 288 frames in 83 min (17.3 s a frame on average, 14.8–22.7 s).
+  `ffmpeg` encodes H.264 (libx264, CRF 18, slow preset, yuv420p, faststart) with no frame
+  interpolation: `renders/tour/tour.mp4`, 8.8 MB. The frames themselves are gitignored
+  (`renders/tour/frames/`) and come back with `scripts/tour.sh`.
