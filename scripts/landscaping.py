@@ -396,7 +396,7 @@ def _touches(r, rects, pad=0.02):
 def build_ground(spec, mats, col):
     site = spec["site"]
     gz = site["ground_z"]
-    g = U.box("Ground", -120, -120, gz - 6.0, 140, 140, gz, col, mats["ground"])  # deep: solid poché in elevations
+    g = U.box("Ground", -2000, -2000, gz - 6.0, 2000, 2000, gz, col, mats["ground"])  # reaches the horizon  # deep: solid poché in elevations
     U.tag(g, "ground")
     st = site["street"]
     s = U.box("Street", st[0], st[1], gz - 0.1, st[2], st[3], gz + 0.005, col, mats["asphalt"])
@@ -520,23 +520,28 @@ def build_context_trees(spec, pm, col, proto_col):
             o.hide_render = o.hide_viewport = True
         protos.append((tr, lv))
     lot = site["lot"]
-    rx0, ry0, rx1, ry1 = ct["ring"]
-    placed, tries = [], 0
-    while len(placed) < ct["count"] and tries < 4000:
-        tries += 1
-        x, y = rng.uniform(rx0, rx1), rng.uniform(ry0, ry1)
-        if lot[0] - 2 < x < lot[2] + 2 and lot[1] - 2 < y < lot[3] + 1:
-            continue
-        if site["sidewalk"][1] - 1 < y < site["street"][3] + 2:
-            continue
-        if any((x - a) ** 2 + (y - b) ** 2 < 7.5 ** 2 for a, b in placed):
-            continue
-        placed.append((x, y))
-        tr, lv = rng.choice(protos)
-        rz, s = rng.uniform(0, 6.28), rng.uniform(0.8, 1.25)
-        for src, suffix in ((tr, "wood"), (lv, "leaves")):
-            ob = dup(src, f"CtxTree_{len(placed)}_{suffix}", col, (x, y, site["ground_z"]), rz, s)
-            U.tag(ob, "context_tree", sink_ok=0.4)
+    placed = []
+    # the main ring, then optional extra bands (own seeds, so adding a band never moves the ring)
+    for band in [ct] + ct.get("bands", []):
+        brng = rng if band is ct else random.Random(band["seed"])
+        rx0, ry0, rx1, ry1 = band["ring"]
+        target = len(placed) + band["count"]
+        tries = 0
+        while len(placed) < target and tries < 4000:
+            tries += 1
+            x, y = brng.uniform(rx0, rx1), brng.uniform(ry0, ry1)
+            if lot[0] - 2 < x < lot[2] + 2 and lot[1] - 2 < y < lot[3] + 1:
+                continue
+            if site["sidewalk"][1] - 1 < y < site["street"][3] + 2:
+                continue
+            if any((x - a) ** 2 + (y - b) ** 2 < band.get("min_d", 7.5) ** 2 for a, b in placed):
+                continue
+            placed.append((x, y))
+            tr, lv = brng.choice(protos)
+            rz, s = brng.uniform(0, 6.28), brng.uniform(0.8, 1.25)
+            for src, suffix in ((tr, "wood"), (lv, "leaves")):
+                ob = dup(src, f"CtxTree_{len(placed)}_{suffix}", col, (x, y, site["ground_z"]), rz, s)
+                U.tag(ob, "context_tree", sink_ok=0.4)
 
 
 def build_boulders(spec, pm, col):

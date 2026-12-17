@@ -1,6 +1,7 @@
 """Tile images into a labeled contact sheet.
 
 usage: python scripts/contact_sheet.py out.png img1.png img2.png ... [--cols 3] [--width 640] [--title "..."]
+       [--labels "first|second|..."]
 """
 import argparse
 import os
@@ -49,5 +50,7 @@ if __name__ == "__main__":
     ap.add_argument("--cols", type=int, default=3)
     ap.add_argument("--width", type=int, default=640)
     ap.add_argument("--title", default=None)
+    ap.add_argument("--labels", default=None, help="'|'-separated captions, one per image")
     a = ap.parse_args()
-    print(sheet(a.out, a.images, a.cols, a.width, a.title))
+    labels = a.labels.split("|") if a.labels else None
+    print(sheet(a.out, a.images, a.cols, a.width, a.title, labels))

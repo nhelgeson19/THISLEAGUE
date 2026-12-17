@@ -64,6 +64,11 @@ def setup(a):
     sc.cycles.denoising_prefilter = "ACCURATE"
     if a.time_limit:
         sc.cycles.time_limit = a.time_limit
+    if a.bounces:
+        dif, glo, tra, tsp = (int(v) for v in a.bounces.split(","))
+        sc.cycles.diffuse_bounces, sc.cycles.glossy_bounces = dif, glo
+        sc.cycles.transmission_bounces, sc.cycles.transparent_max_bounces = tra, tsp
+        sc.cycles.max_bounces = max(dif, glo, tra)
     sc.render.threads_mode = "AUTO"
     sc.render.use_persistent_data = True
     for group in filter(None, a.hide.split(",")):
@@ -92,14 +97,17 @@ def main():
     ap.add_argument("--exposure", type=float, default=None)
     ap.add_argument("--time-limit", type=float, default=0)
     ap.add_argument("--no-denoise", action="store_true")
-    ap.add_argument("--frames", default=None, help="a-b: render animation frames into --out dir")
+    ap.add_argument("--bounces", default=None,
+                    help="diffuse,glossy,transmission,transparent light-path limits, e.g. 2,2,4,8 for the tour")
+    ap.add_argument("--frames", default=None, help="a-b[:step]: render animation frames into --out dir")
     a = ap.parse_args()
     sc = setup(a)
 
     if a.frames:
-        f0, f1 = (int(v) for v in a.frames.split("-"))
+        rng, _, step = a.frames.partition(":")
+        f0, f1 = (int(v) for v in rng.split("-"))
         os.makedirs(a.out, exist_ok=True)
-        for f in range(f0, f1 + 1):
+        for f in range(f0, f1 + 1, int(step or 1)):
             path = os.path.join(a.out, f"frame_{f:04d}.png")
             if os.path.exists(path) and os.path.getsize(path) > 0:
                 continue
@@ -110,7 +118,8 @@ def main():
             os.replace(path + ".tmp.png", path)
             dt = time.time() - t
             print(f"frame {f} {dt:.1f}s", flush=True)
-            log({"camera": a.camera, "frame": f, "res": a.res, "samples": a.samples, "seconds": round(dt, 1)})
+            log({"camera": a.camera, "frame": f, "res": a.res, "samples": a.samples, "bounces": a.bounces,
+                 "seconds": round(dt, 1)})
         return
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

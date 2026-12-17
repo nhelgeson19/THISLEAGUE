@@ -63,3 +63,223 @@
 {"camera": "top", "res": "720x720", "samples": 16, "light": null, "lights": null, "seconds": 20.1, "out": "/home/user/THISLEAGUE/renders/previews/phase5/top_noroof.png"}
 {"camera": "elev_north", "res": "640x360", "samples": 16, "light": null, "lights": null, "seconds": 10.0, "out": "/home/user/THISLEAGUE/renders/previews/phase5/elev_north.png"}
 {"camera": "dusk_exterior", "res": "640x360", "samples": 32, "light": "dusk", "lights": null, "seconds": 26.6, "out": "renders/previews/phase5/dusk_exterior.png"}
+{"camera": "kitchen", "res": "640x360", "samples": 16, "light": null, "lights": null, "seconds": 17.7, "out": "/tmp/claude-0/s/263424546896/scratchpad/kitchen_ctx.png"}
+{"camera": "living_out", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 540.3, "out": "renders/stills/living_out.png"}
+{"camera": "approach", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 301.8, "out": "/home/user/THISLEAGUE/renders/stills/approach.png"}
+{"camera": "approach", "res": "640x360", "samples": 16, "light": null, "lights": null, "seconds": 20.8, "out": "/tmp/claude-0/s/263424546896/scratchpad/approach_t.png"}
+{"camera": "approach", "res": "640x360", "samples": 16, "light": null, "lights": null, "seconds": 26.3, "out": "/tmp/claude-0/s/263424546896/scratchpad/approach_t2.png"}
+{"camera": "garden_glass", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 441.7, "out": "/home/user/THISLEAGUE/renders/stills/garden_glass.png"}
+{"camera": "living_out", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 558.2, "out": "/home/user/THISLEAGUE/renders/stills/living_out.png"}
+{"camera": "kitchen", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 530.9, "out": "/home/user/THISLEAGUE/renders/stills/kitchen.png"}
+{"camera": "kitchen", "res": "960x540", "samples": 24, "light": null, "lights": null, "seconds": 56.5, "out": "/tmp/claude-0/s/263424546896/scratchpad/kitchen_oak.png"}
+{"camera": "approach", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 320.2, "out": "/home/user/THISLEAGUE/renders/stills/approach.png"}
+{"camera": "garden_glass", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 377.2, "out": "/home/user/THISLEAGUE/renders/stills/garden_glass.png"}
+{"camera": "living_out", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 549.4, "out": "/home/user/THISLEAGUE/renders/stills/living_out.png"}
+{"camera": "kitchen", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 542.4, "out": "/home/user/THISLEAGUE/renders/stills/kitchen.png"}
+{"camera": "primary_bed", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 571.4, "out": "/home/user/THISLEAGUE/renders/stills/primary_bed.png"}
+{"camera": "dusk_exterior", "res": "1920x1080", "samples": 64, "light": "dusk", "lights": null, "seconds": 508.6, "out": "/home/user/THISLEAGUE/renders/stills/dusk_exterior.png"}
+{"camera": "kitchen", "res": "960x540", "samples": 32, "light": null, "lights": null, "seconds": 74.9, "out": "renders/tmp/kitchen_oak.png"}
+{"camera": "tour", "frame": 150, "res": "1280x720", "samples": 16, "seconds": 71.5}
+{"camera": "tour", "frame": 151, "res": "1280x720", "samples": 16, "seconds": 69.5}
+{"camera": "tour", "frame": 152, "res": "1280x720", "samples": 16, "seconds": 66.6}
+{"camera": "tour", "frame": 153, "res": "1280x720", "samples": 16, "seconds": 70.5}
+{"camera": "tour", "frame": 150, "res": "960x540", "samples": 16, "bounces": null, "seconds": 41.0}
+{"camera": "tour", "frame": 151, "res": "960x540", "samples": 16, "bounces": null, "seconds": 37.6}
+{"camera": "tour", "frame": 150, "res": "960x540", "samples": 12, "bounces": "2,2,4,8", "seconds": 26.2}
+{"camera": "tour", "frame": 151, "res": "960x540", "samples": 12, "bounces": "2,2,4,8", "seconds": 25.0}
+{"camera": "tour", "frame": 150, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.7}
+{"camera": "tour", "frame": 151, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.5}
+{"camera": "tour", "frame": 20, "res": "960x540", "samples": 10, "bounces": "2,2,4,8", "seconds": 23.1}
+{"camera": "tour", "frame": 21, "res": "960x540", "samples": 10, "bounces": "2,2,4,8", "seconds": 21.9}
+{"camera": "tour", "frame": 150, "res": "960x540", "samples": 10, "bounces": "2,2,4,8", "seconds": 23.4}
+{"camera": "tour", "frame": 151, "res": "960x540", "samples": 10, "bounces": "2,2,4,8", "seconds": 22.2}
+{"camera": "tour", "frame": 265, "res": "960x540", "samples": 10, "bounces": "2,2,4,8", "seconds": 20.3}
+{"camera": "tour", "frame": 266, "res": "960x540", "samples": 10, "bounces": "2,2,4,8", "seconds": 18.2}
+{"camera": "tour", "frame": 151, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.2}
+{"camera": "tour", "frame": 151, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.7}
+{"camera": "tour", "frame": 1, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.0}
+{"camera": "tour", "frame": 2, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 14.8}
+{"camera": "tour", "frame": 3, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.8}
+{"camera": "tour", "frame": 4, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 14.7}
+{"camera": "tour", "frame": 5, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.9}
+{"camera": "tour", "frame": 6, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.2}
+{"camera": "tour", "frame": 7, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 14.6}
+{"camera": "tour", "frame": 8, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 14.6}
+{"camera": "tour", "frame": 9, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.3}
+{"camera": "tour", "frame": 10, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.2}
+{"camera": "tour", "frame": 11, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.9}
+{"camera": "tour", "frame": 12, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.6}
+{"camera": "tour", "frame": 13, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.6}
+{"camera": "tour", "frame": 14, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.5}
+{"camera": "tour", "frame": 15, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.5}
+{"camera": "tour", "frame": 16, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.6}
+{"camera": "tour", "frame": 17, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 15.7}
+{"camera": "tour", "frame": 18, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.0}
+{"camera": "tour", "frame": 19, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.5}
+{"camera": "tour", "frame": 20, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.4}
+{"camera": "tour", "frame": 21, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.9}
+{"camera": "tour", "frame": 22, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.2}
+{"camera": "tour", "frame": 23, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.4}
+{"camera": "tour", "frame": 24, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.1}
+{"camera": "tour", "frame": 25, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.0}
+{"camera": "tour", "frame": 26, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.4}
+{"camera": "tour", "frame": 27, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 28, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.8}
+{"camera": "tour", "frame": 29, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.0}
+{"camera": "tour", "frame": 30, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.3}
+{"camera": "tour", "frame": 31, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.5}
+{"camera": "tour", "frame": 32, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.7}
+{"camera": "tour", "frame": 33, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 34, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.3}
+{"camera": "tour", "frame": 35, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.4}
+{"camera": "tour", "frame": 36, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.5}
+{"camera": "tour", "frame": 37, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.7}
+{"camera": "tour", "frame": 38, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.8}
+{"camera": "tour", "frame": 39, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.7}
+{"camera": "tour", "frame": 40, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.8}
+{"camera": "tour", "frame": 41, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 42, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.5}
+{"camera": "tour", "frame": 43, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.7}
+{"camera": "tour", "frame": 44, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.4}
+{"camera": "tour", "frame": 45, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.5}
+{"camera": "tour", "frame": 46, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.1}
+{"camera": "tour", "frame": 47, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.0}
+{"camera": "tour", "frame": 48, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.4}
+{"camera": "tour", "frame": 49, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.2}
+{"camera": "tour", "frame": 50, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.7}
+{"camera": "tour", "frame": 51, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.5}
+{"camera": "tour", "frame": 52, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 53, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.2}
+{"camera": "tour", "frame": 54, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.6}
+{"camera": "tour", "frame": 55, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.0}
+{"camera": "tour", "frame": 56, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.0}
+{"camera": "tour", "frame": 57, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.2}
+{"camera": "tour", "frame": 58, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.0}
+{"camera": "tour", "frame": 59, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.8}
+{"camera": "tour", "frame": 60, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.8}
+{"camera": "tour", "frame": 61, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 62, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.7}
+{"camera": "tour", "frame": 63, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.0}
+{"camera": "tour", "frame": 64, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.3}
+{"camera": "tour", "frame": 65, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 66, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.7}
+{"camera": "tour", "frame": 67, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.3}
+{"camera": "tour", "frame": 68, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.2}
+{"camera": "tour", "frame": 69, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.3}
+{"camera": "tour", "frame": 70, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.5}
+{"camera": "tour", "frame": 71, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.9}
+{"camera": "tour", "frame": 72, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.6}
+{"camera": "tour", "frame": 73, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.0}
+{"camera": "tour", "frame": 74, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.6}
+{"camera": "tour", "frame": 75, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.7}
+{"camera": "tour", "frame": 76, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.1}
+{"camera": "tour", "frame": 77, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.3}
+{"camera": "tour", "frame": 78, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 79, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.5}
+{"camera": "tour", "frame": 80, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.4}
+{"camera": "tour", "frame": 81, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.9}
+{"camera": "tour", "frame": 82, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 83, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.2}
+{"camera": "tour", "frame": 84, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.7}
+{"camera": "tour", "frame": 85, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.1}
+{"camera": "tour", "frame": 86, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.2}
+{"camera": "tour", "frame": 87, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.5}
+{"camera": "tour", "frame": 88, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.7}
+{"camera": "tour", "frame": 89, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 25.0}
+{"camera": "tour", "frame": 72, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 41.9}
+{"camera": "tour", "frame": 90, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 37.6}
+{"camera": "tour", "frame": 91, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.0}
+{"camera": "tour", "frame": 92, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 93, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.7}
+{"camera": "tour", "frame": 94, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.4}
+{"camera": "tour", "frame": 95, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.5}
+{"camera": "tour", "frame": 96, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.0}
+{"camera": "tour", "frame": 97, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.2}
+{"camera": "tour", "frame": 98, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.1}
+{"camera": "tour", "frame": 99, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.2}
+{"camera": "tour", "frame": 100, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.9}
+{"camera": "tour", "frame": 101, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.4}
+{"camera": "tour", "frame": 102, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 103, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.3}
+{"camera": "tour", "frame": 104, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.3}
+{"camera": "tour", "frame": 105, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.7}
+{"camera": "tour", "frame": 106, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.4}
+{"camera": "tour", "frame": 107, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.3}
+{"camera": "tour", "frame": 108, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 21.6}
+{"camera": "tour", "frame": 109, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 19.0}
+{"camera": "tour", "frame": 110, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.9}
+{"camera": "tour", "frame": 111, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.0}
+{"camera": "tour", "frame": 112, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 113, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.5}
+{"camera": "tour", "frame": 114, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.8}
+{"camera": "tour", "frame": 115, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 116, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 117, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.6}
+{"camera": "tour", "frame": 118, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.4}
+{"camera": "tour", "frame": 119, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.5}
+{"camera": "tour", "frame": 120, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.5}
+{"camera": "tour", "frame": 121, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.9}
+{"camera": "tour", "frame": 122, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.3}
+{"camera": "tour", "frame": 123, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.1}
+{"camera": "tour", "frame": 124, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 17.2}
+{"camera": "tour", "frame": 1, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 3.4}
+{"camera": "tour", "frame": 7, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.2}
+{"camera": "tour", "frame": 13, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 19, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 25, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 31, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 37, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 43, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 49, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 55, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 61, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 67, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 73, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 79, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 85, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 91, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 97, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 103, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 109, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 115, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 121, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 127, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.6}
+{"camera": "tour", "frame": 133, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.6}
+{"camera": "tour", "frame": 139, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.6}
+{"camera": "tour", "frame": 145, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 151, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.6}
+{"camera": "tour", "frame": 157, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 163, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 169, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 175, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 181, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.1}
+{"camera": "tour", "frame": 187, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.2}
+{"camera": "tour", "frame": 193, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 199, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 205, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 211, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 217, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.5}
+{"camera": "tour", "frame": 223, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 229, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 235, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 241, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 247, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 253, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 259, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 265, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 271, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.4}
+{"camera": "tour", "frame": 277, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.3}
+{"camera": "tour", "frame": 283, "res": "480x270", "samples": 4, "bounces": "2,2,4,8", "seconds": 2.6}
+{"camera": "approach", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 326.4, "out": "/home/user/THISLEAGUE/renders/stills/approach.png"}
+{"camera": "garden_glass", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 389.5, "out": "/home/user/THISLEAGUE/renders/stills/garden_glass.png"}
+{"camera": "living_out", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 585.7, "out": "/home/user/THISLEAGUE/renders/stills/living_out.png"}
+{"camera": "kitchen", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 531.7, "out": "/home/user/THISLEAGUE/renders/stills/kitchen.png"}
+{"camera": "primary_bed", "res": "1920x1080", "samples": 64, "light": null, "lights": null, "seconds": 510.1, "out": "/home/user/THISLEAGUE/renders/stills/primary_bed.png"}
+{"camera": "dusk_exterior", "res": "1920x1080", "samples": 64, "light": "dusk", "lights": null, "seconds": 505.8, "out": "/home/user/THISLEAGUE/renders/stills/dusk_exterior.png"}
+{"camera": "top", "res": "720x720", "samples": 16, "light": null, "lights": null, "seconds": 27.2, "out": "renders/previews/phase6/top_noroof.png"}
+{"camera": "elev_north", "res": "640x360", "samples": 16, "light": null, "lights": null, "seconds": 11.1, "out": "renders/previews/phase6/elev_north.png"}
+{"camera": "tour", "frame": 1, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 20.2}
+{"camera": "tour", "frame": 2, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.4}
+{"camera": "tour", "frame": 3, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.4}
+{"camera": "tour", "frame": 4, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 18.8}
+{"camera": "tour", "frame": 5, "res": "960x540", "samples": 8, "bounces": "2,2,4,8", "seconds": 16.1}

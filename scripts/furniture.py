@@ -30,7 +30,7 @@ class Part:
 
     def __init__(self, name):
         self.name = name
-        self.V, self.F, self.FM, self.S = [], [], [], []
+        self.V, self.F, self.FM, self.S, self.G = [], [], [], [], []
         self.mats = []
 
     def _slot(self, mat):
@@ -38,9 +38,18 @@ class Part:
             self.mats.append(mat)
         return self.mats.index(mat)
 
-    def add_bm(self, bm, mat, smooth=False, m=None):
+    def add_bm(self, bm, mat, smooth=False, m=None, g=None):
+        """g: wood-grain direction of this piece in local coords (stored per face as the "grain"
+        attribute, read by the oak shader). Default: the longest side of the piece."""
+        if g is not None and m is not None:
+            g = m.to_3x3() @ Vector(g)
         if m is not None:
             bm.transform(m)
+        if g is None:
+            lo = [min(v.co[i] for v in bm.verts) for i in range(3)]
+            ext = [max(v.co[i] for v in bm.verts) - lo[i] for i in range(3)]
+            g = Vector([1.0 if i == ext.index(max(ext)) else 0.0 for i in range(3)])
+        g = Vector(g).normalized()
         bm.verts.index_update()
         base = len(self.V)
         self.V.extend(tuple(v.co) for v in bm.verts)
@@ -49,6 +58,7 @@ class Part:
             self.F.append([base + v.index for v in f.verts])
             self.FM.append(s)
             self.S.append(smooth)
+            self.G.append(tuple(g))
         bm.free()
         return self
 
@@ -62,7 +72,9 @@ class Part:
             r = min(r, 0.45 * min(sx, sy, sz))
             bmesh.ops.bevel(bm, geom=list(bm.edges), offset=r, segments=seg, profile=0.5,
                             affect="EDGES", clamp_overlap=True)
-        return self.add_bm(bm, mat, r > 0, m)
+        ext = [abs(sx), abs(sy), abs(sz)]
+        g = [1.0 if i == ext.index(max(ext)) else 0.0 for i in range(3)]
+        return self.add_bm(bm, mat, r > 0, m, g)
 
     def cbox(self, c, size, mat, r=0.0, seg=2, rot=(0, 0, 0)):
         """Box of `size` centred on c, rotated by rot (degrees, XYZ) about its centre."""
@@ -79,7 +91,7 @@ class Part:
                               radius2=r if r_top is None else r_top, depth=z1 - z0)
         for v in bm.verts:
             v.co += Vector((cx, cy, (z0 + z1) / 2))
-        return self.add_bm(bm, mat, True, m)
+        return self.add_bm(bm, mat, True, m, (0.0, 0.0, 1.0))
 
     def sphere(self, c, r, mat, seg=24, rings=12, scale=(1, 1, 1)):
         bm = bmesh.new()
@@ -121,7 +133,7 @@ class Part:
     def tube(self, pts, radii, mat, segs=8):
         bm = bmesh.new()
         L.tube(bm, [Vector(p) for p in pts], radii if isinstance(radii, (list, tuple)) else [radii] * len(pts), segs)
-        return self.add_bm(bm, mat, True)
+        return self.add_bm(bm, mat, True, g=Vector(pts[-1]) - Vector(pts[0]))
 
     def empty(self):
         return not self.F
@@ -133,6 +145,8 @@ class Part:
             me.materials.append(mt)
         me.polygons.foreach_set("material_index", self.FM)
         me.polygons.foreach_set("use_smooth", self.S)
+        ga = me.attributes.new("grain", "FLOAT_VECTOR", "FACE")
+        ga.data.foreach_set("vector", [c for g in self.G for c in g])
         me.update()
         if hasattr(me, "set_sharp_from_angle"):
             me.set_sharp_from_angle(angle=math.radians(40))
@@ -217,7 +231,9 @@ def stone(name, base, vein, rough=0.24, scale=1.0):
     w = b.n("ShaderNodeTexWave", Vector=mp.outputs[0], _wave_type="BANDS", Scale=0.7, Distortion=12.0,
             Detail=6.0, Detail_Scale=1.2)
     n = b.n("ShaderNodeTexNoise", Vector=mp.outputs[0], Scale=3.0, Detail=6.0)
-    c = b.ramp(w.outputs["Fac"], [(0.0, vein), (0.05, base), (0.95, base), (1.0, vein)])
+    # veins on the zero crossings of the distorted bands (steepest part: thin lines, not the
+    # broad blobs that the band peaks give)
+    c = b.ramp(w.outputs["Fac"], [(0.0, base), (0.475, base), (0.5, vein), (0.525, base), (1.0, base)])
     c = b.mix_rgb(b.math("MULTIPLY", n.outputs["Fac"], 0.2), c, tuple(v * 0.9 for v in base))
     b.principled(Base_Color=c, Roughness=rough, Coat_Weight=0.1, Coat_Roughness=0.2)
     return m
@@ -332,9 +348,10 @@ def leaf_mat(name, cols, transl=0.25, rough=0.35, bands=False):
 
 def furniture_materials(mats):
     W = dict(mats)
-    W["oak_f"] = M.oak("OakFurniture", light=(0.62, 0.49, 0.34), dark=(0.52, 0.39, 0.26), rough=0.42, scale=1.6)
-    W["oak_v"] = M.oak("OakVertical", light=(0.62, 0.49, 0.34), dark=(0.52, 0.39, 0.26), rough=0.42, axis="Y", scale=1.6)
-    W["smoked_oak"] = M.oak("SmokedOak", light=(0.24, 0.17, 0.11), dark=(0.13, 0.09, 0.06), rough=0.45)
+    # grain follows each piece's long side (per-face "grain" attribute written by Part)
+    W["oak_f"] = M.oak_grain("OakFurniture", light=(0.70, 0.56, 0.40), dark=(0.46, 0.345, 0.225), rough=0.42)
+    W["oak_v"] = W["oak_f"]
+    W["smoked_oak"] = M.oak_grain("SmokedOak", light=(0.24, 0.17, 0.11), dark=(0.12, 0.085, 0.055), rough=0.45)
     W["sofa"] = fabric("FabricOat", (0.60, 0.56, 0.49))
     W["headboard"] = fabric("FabricLinen", (0.50, 0.46, 0.40))
     W["linen_white"] = fabric("LinenWhite", (0.80, 0.78, 0.74), rough=0.85, bump=0.15)
@@ -345,7 +362,7 @@ def furniture_materials(mats):
     W["sage"] = fabric("FabricSage", (0.34, 0.38, 0.30))
     W["leather"] = leather("LeatherCognac", (0.32, 0.13, 0.05))
     W["leather_dark"] = leather("LeatherDark", (0.07, 0.045, 0.03))
-    W["stone"] = stone("Quartzite", (0.74, 0.72, 0.68), (0.48, 0.46, 0.43))
+    W["stone"] = stone("Quartzite", (0.74, 0.72, 0.68), (0.58, 0.56, 0.53))
     W["stone_dark"] = stone("Soapstone", (0.10, 0.10, 0.10), (0.20, 0.20, 0.19), rough=0.4)
     W["black"] = M.metal("BlackSteel", (0.015, 0.015, 0.015), 0.45, 0.6)
     W["steel"] = M.metal("Stainless", (0.55, 0.55, 0.54), 0.22, 1.0)

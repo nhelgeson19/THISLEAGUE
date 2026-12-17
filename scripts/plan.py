@@ -304,7 +304,9 @@ def draw(spec, out_base):
     ax.set_xlim(lx0 - 1.5, lx1 + 1.0)
     ax.set_ylim(ly0 - 1.0, site["street"][1] + 0.6)
     os.makedirs(os.path.dirname(out_base), exist_ok=True)
-    fig.savefig(out_base + ".svg", bbox_inches="tight")
+    # fixed ids and no timestamp, so an unchanged plan gives an unchanged file
+    plt.rcParams["svg.hashsalt"] = "floor-plan"
+    fig.savefig(out_base + ".svg", bbox_inches="tight", metadata={"Date": None})
     fig.savefig(out_base + ".png", dpi=170, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return ga, net

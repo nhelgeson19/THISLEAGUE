@@ -4,7 +4,32 @@ A recreation of the "write Blender Python → render → look → fix" loop: the
 `spec/house.json`, rebuilt from scratch by scripts, rendered with Cycles on a CPU-only VM, and
 iterated by inspecting the renders and a geometry check.
 
-## Assumptions (going ahead with these unless you say otherwise)
+![Hero stills](renders/stills/contact_sheet.png)
+
+| Output | File |
+|---|---|
+| Six hero stills, 1920×1080 | `renders/stills/*.png` |
+| Contact sheet of the stills | `renders/stills/contact_sheet.png` |
+| Camera tour, 12 s, 960×540, 24 fps, H.264 | `renders/tour/tour.mp4` |
+| Dimensioned floor plan | `plan/floor_plan.svg`, `plan/floor_plan.png` |
+| Built scenes | `scene/house.blend`, `scene/tour.blend` |
+| Previews and geometry-check reports per phase | `renders/previews/phaseN/`, `renders/checks/phaseN/` |
+
+## Brief
+
+A single-story modern house of about 2,200 sq ft with 3 bedrooms, 2 baths and an office. An open
+kitchen/dining/living room opens onto a walled garden through floor-to-ceiling sliding glass. Flat
+roof with deep overhangs. White plaster, warm white oak, dark bronze window frames, polished
+concrete floors. The garden has gravel paths, a few multi-trunk trees, grasses and ferns, a long
+bench and an outdoor dining table. Northern California light, hero shots at golden hour. The
+interior should look lived in: furniture, rugs, books, plants, pendant lights. Deliverables: six
+1920×1080 hero stills, a camera tour sized to render in about 90 minutes, a contact sheet and this
+README. It is a visualization, not construction documents: proportions are kept believable, and
+nothing here claims code compliance.
+
+## Assumptions
+
+No answers to the questions below came back before setup finished, so these held.
 
 1. **Plan type.** L-shaped, single story. A public bar along the north holds the open
    kitchen/dining/living room, the office and a laundry/mudroom. A private wing along the east holds
@@ -29,7 +54,7 @@ iterated by inspecting the renders and a geometry check.
 8. **Repo.** This repo also holds an unrelated ESPN script (`espn_rosters.py`). I've left it alone
    and put the house project at the root, as the paths in the brief ask.
 
-## Open questions (up to 3)
+## Open questions (unanswered; I went with the defaults)
 
 1. Is the street-north orientation with the garden facing south OK, or do you want the glass wall
    facing west into the sunset?
@@ -39,6 +64,95 @@ iterated by inspecting the renders and a geometry check.
    garden (~12 s). Should it also pass through the bedroom wing?
 
 ---
+
+## Rebuild
+
+Everything is regenerated from `spec/house.json` by scripts; no state is edited by hand in Blender.
+Setup used here: `python -m venv ~/.venv-blender && ~/.venv-blender/bin/pip install bpy matplotlib
+pillow` (bpy 5.3.1, Python 3.13) and `apt-get install ffmpeg`. Set `PY=~/.venv-blender/bin/python`.
+
+```bash
+$PY scripts/plan.py                        # plan/floor_plan.svg + .png from the spec
+$PY scripts/build_scene.py                 # empty file -> scene/house.blend (~7 s)
+$PY scripts/check_geometry.py --out renders/checks/latest   # support, intersections, openings,
+                                           # door swings, normals, rooms, section vs plan (~20 s)
+scripts/previews.sh phase6 32              # 640x360 previews + top view + north elevation
+$PY scripts/render.py --camera kitchen --res 1920x1080 --samples 64 --noise 0.01 --out k.png
+scripts/stills.sh 64 570                   # the six hero stills (FORCE=1 re-renders existing ones)
+$PY scripts/contact_sheet.py renders/stills/contact_sheet.png renders/stills/{approach,garden_glass,living_out,kitchen,primary_bed,dusk_exterior}.png
+$PY scripts/build_tour.py --report         # scene/house.blend + spec['tour'] -> scene/tour.blend
+scripts/tour.sh                            # resumable tour frames + ffmpeg encode (settings from spec)
+```
+
+`render.py` takes `--camera` (any key of `spec['cameras']`, or `tour` in tour.blend), `--res`,
+`--samples`, `--noise` (adaptive threshold), `--out`, `--light golden|dusk`, `--lights
+all|none|pendant,lamp,can,soffit[@level]`, `--exposure`, `--hide roof,ceilings,...`,
+`--time-limit`, `--bounces d,g,t,tr` and `--frames a-b` (writes `frame_NNNN.png` into `--out`,
+skipping frames that exist, so an interrupted job resumes). `scene/house.blend` and
+`scene/tour.blend` are about 19 MB each and committed. Any `.blend` that passes 50 MB is to be
+listed in `.gitignore` and regenerated with the two build scripts. There are no downloaded textures
+to regenerate: every material is procedural.
+
+## Render settings and times
+
+All renders: Cycles on the CPU (4 vCPUs, 16 GB), OpenImageDenoise with albedo and normal passes,
+AgX view transform with the Medium High Contrast look, persistent data. Golden hour is a 2700 K sun
+at azimuth 249° and elevation 10° with the Multiple Scattering sky and a 7000 K white balance.
+Dusk is the same sky with the sun 2.5° below the horizon and every interior light on.
+
+**Hero stills:** 1920×1080, adaptive sampling up to 64 spp with a 0.01 noise threshold, full light
+paths (diffuse 4, glossy 4, transmission 8, transparent 16), 570 s sampling limit. Times are wall
+clock for the whole render from `renders/render_log.jsonl`. The log does not record whether the
+living-room still hit the 570 s limit a few samples short of 64.
+
+| Still | Camera | Lights | Time |
+|---|---|---|---|
+| `approach.png` | 27 mm from the street, northwest corner | none | 326 s |
+| `garden_glass.png` | 22 mm from the garden | none | 390 s |
+| `living_out.png` | 20 mm, +1.3 EV | lamps and pendants at 15 % | 586 s |
+| `kitchen.png` | 24 mm, +1.3 EV | lamps and pendants at 15 % | 532 s |
+| `primary_bed.png` | 18 mm, +0.9 EV | none | 510 s |
+| `dusk_exterior.png` | 20 mm, dusk | all, full power | 506 s |
+
+The six stills take 47.5 minutes in total. Quick previews (640×360, 16–32 spp) take 3–35 s each.
+
+## Known issues
+
+Honest list, roughly in order of how much they show.
+
+1. **The tour is 960×540 at 8 spp, not 1280×720.** At 1280×720 and 16 spp a tour frame takes
+   67–70 s on this 4-vCPU VM, so 90 minutes buys about 3 s of video. I kept 12 s of motion and
+   paid for it with resolution, samples and shorter light paths (see "Render settings and times").
+   At 8 spp the denoiser smears reflections in the glass and leaves faint blotchy shading in dark
+   interior corners that shifts from frame to frame.
+2. **Vegetation is procedural and stylized.** Poly Haven is blocked and I didn't use any other
+   asset host, so every plant is generated. Leaves are flat cards. Up close the trees read as
+   "good CG" rather than photographs, the grasses repeat, and the potted olive looks more like a
+   generic indoor tree than an olive.
+3. **The neighbourhood is generic.** Context trees are instances of three oak prototypes, there is
+   a fence across the street, and the ground is flat to the horizon. There are no neighbouring
+   houses, cars, street lights or utility poles. In a few views the flat ground shows under the
+   canopies where a real Bay Area street would show houses or hills.
+4. **The light is a photographer's choice, not a meter reading.** At 10° elevation the west garden
+   wall shades most of the garden floor. The living and kitchen heroes run lamps and pendants at
+   15 % with +1.3 EV so the rooms read at golden hour. The primary bedroom has its lamps off and
+   +0.9 EV. The tour keeps only the pendants on, because the floor lamp's shade blew out to a white
+   blob at +1.3 EV as the camera passed it. The dusk shot turns on every light at full power.
+5. **Soft goods are simple.** Sofas, cushions, pillows, duvets and throws are bevelled boxes with no
+   wrinkles or sag. There are no curtains or blinds, which a bedroom facing the garden would have.
+6. **Things left out.** The baths have basic fixtures and the primary closet is empty. There are no
+   switches, outlets, registers, smoke detectors, gutters, scuppers or roof drains. The kitchen has
+   no hood: the induction island would need a downdraft or ceiling hood in reality.
+7. **One scene state.** One glass panel stays open and the front door stays closed in every still,
+   because the scene has a single state. Only the tour opens the front door.
+8. **Plan weakness.** The bedroom hall is 7.2 m long and has no window.
+9. **The checker is narrow.** It tests support, intersections, opening cuts, door swings, normals,
+   room containment and the 1 m wall section against the spec. It does not judge clearances other
+   than door swings, ergonomics, or whether something looks right; the renders were reviewed by eye
+   for that.
+10. **Not construction documents.** Dimensions are plausible (doors 2.1 m, counters 0.92 m,
+    ceilings 2.75–3.0 m) but nothing was checked against building code: egress, guardrails,
+    energy and structural sizing are out of scope.
 
 ## Build log
 
@@ -177,3 +291,37 @@ iterated by inspecting the renders and a geometry check.
   (dropped).
   Result: 1,687 objects, 0 issues, 0.00 % plan mismatch.
 - Previews take 21–35 s each at 640×360 and 24–32 spp. The dusk preview takes 26 s with 69 lights.
+
+### Phase 6 — hero stills
+- What changed: `scripts/stills.sh` renders the six heroes at 1920×1080 in Cycles with adaptive
+  sampling (at most 64 spp, noise threshold 0.01), OIDN denoising (albedo and normal passes,
+  accurate prefilter), AgX with the Medium High Contrast look and a 570 s time limit per still.
+  Before committing to settings I timed one final still: `living_out` took 540 s at 64 spp. That is
+  under the 10-minute budget, so resolution and samples stayed as they were. Times are in "Render
+  settings and times".
+- What the full-resolution renders showed, and the fixes:
+  1. In the approach, tree T5 hid the front door and half the facade. T5 moved east and the lens
+     went from 24 to 27 mm.
+  2. The kitchen window and the approach looked onto an empty flat horizon that read as sea. I
+     added a 1.6 m fence across the street, four more bands of context oaks (each with its own
+     seed, so the existing trees didn't move) and extended the ground to ±2 km so it meets the sky
+     instead of ending at a visible edge.
+  3. The furniture oak first showed wavy zebra stripes. The grain was a band texture, which is
+     constant on faces perpendicular to its axis and shows only its distortion noise there. Ring
+     grain fixed the stripes, but then the kitchen cabinets read as flat beige laminate at full
+     size. The fix that held: each furniture part now writes its grain direction into a per-face
+     `grain` attribute (the board's longest side, or a tube's axis for legs), and a new
+     `oak_grain` shader reads it. It draws latewood lines around that axis plus colour streaks
+     stretched ten times along it. Tall units now show vertical grain, drawer fronts horizontal
+     and legs vertical, as real joinery would.
+  4. The island's quartzite veins were broad grey blotches that read as stains. Veins now sit on
+     the zero crossings of the distorted bands, which gives thin lines.
+  5. In the primary bedroom a dresser corner crept into the bottom-right corner. The camera moved
+     0.4 m west.
+  6. One glass-wall panel now slides open behind its neighbour (`open_panels` in the spec), so the
+     garden reads as connected and the tour can walk out through the opening.
+  7. The door leaves had ring grain about their width axis: fine horizontal lines that the first
+     tour frames showed as corrugated stripes when the camera passed the open front door at a
+     grazing angle. Doors now use the same `oak_grain` shader with vertical grain.
+- Checks: 1,806 objects, 0 issues in every category, 0.00 % section mismatch
+  (`renders/checks/phase6/`). The top view matches the plan.

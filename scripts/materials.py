@@ -148,8 +148,10 @@ def oak(name="WhiteOak", light=(0.66, 0.52, 0.36), dark=(0.47, 0.34, 0.215), rou
         mp.inputs["Scale"].default_value = (0.12 * scale, 1.0 * scale, 1.0 * scale)
     v = mp.outputs[0]
     warp = b.n("ShaderNodeTexNoise", Vector=v, Scale=3.0, Detail=3.0)
-    grain = b.n("ShaderNodeTexWave", Vector=v, _wave_type="BANDS", _bands_direction="X" if axis == "Y" else "Y",
-                Scale=42.0, Distortion=5.0, Detail=3.0, Detail_Scale=1.5)
+    # growth rings around the grain axis: straight grain on every face parallel to the axis (a band
+    # texture along one cross axis is constant on faces perpendicular to it and shows only noise)
+    grain = b.n("ShaderNodeTexWave", Vector=v, _wave_type="RINGS", _rings_direction=axis,
+                Scale=42.0, Distortion=3.0, Detail=3.0, Detail_Scale=1.5)
     fine = b.n("ShaderNodeTexNoise", Vector=v, Scale=180.0, Detail=4.0)
     fleck = b.n("ShaderNodeTexVoronoi", Vector=v, Scale=90.0, _feature="F1")
     g = b.math("POWER", grain.outputs["Fac"], 2.2)
@@ -183,6 +185,71 @@ def oak(name="WhiteOak", light=(0.66, 0.52, 0.36), dark=(0.47, 0.34, 0.215), rou
         normal_h = b.math("SUBTRACT", hgt, b.math("MULTIPLY", is_gap, 3.0))
     b.principled(Base_Color=col, Roughness=b.math("ADD", rough, b.math("MULTIPLY", g, 0.08)),
                  Normal=b.bump(normal_h, 0.12, 0.002), Coat_Weight=0.08, Coat_Roughness=0.3)
+    return m
+
+
+def _vm(b, op, a, c=None, scale=None):
+    """Vector math node; a/c are sockets or 3-tuples, scale a socket or float."""
+    n = b.n("ShaderNodeVectorMath", _operation=op)
+    for i, v in ((0, a), (1, c)):
+        if v is None:
+            continue
+        if hasattr(v, "links") or hasattr(v, "is_linked"):
+            b.link(v, n.inputs[i])
+        else:
+            n.inputs[i].default_value = v
+    if scale is not None:
+        if hasattr(scale, "links") or hasattr(scale, "is_linked"):
+            b.link(scale, n.inputs["Scale"])
+        else:
+            n.inputs["Scale"].default_value = scale
+    return n
+
+
+def oak_grain(name, light, dark, rough=0.42, default_axis=(1.0, 0.0, 0.0), ring=75.0, streak=24.0):
+    """White oak for furniture: the grain runs along each piece's long side.
+
+    The direction comes from the per-face "grain" attribute (object space) that furniture.Part
+    writes; faces without it fall back to default_axis. Growth rings are concentric about that
+    axis through the object origin, so long faces show straight latewood lines; colour streaks are
+    noise stretched ~10x along the grain, which is what reads as wood at room distance."""
+    m, b = new(name)
+    co = b.coords("Object")
+    at = b.n("ShaderNodeAttribute", _attribute_type="GEOMETRY", _attribute_name="grain")
+    av = at.outputs["Vector"]
+    has = b.math("GREATER_THAN", _vm(b, "LENGTH", av).outputs["Value"], 0.5)
+    g = _vm(b, "ADD", _vm(b, "SCALE", av, scale=has).outputs["Vector"],
+            _vm(b, "SCALE", default_axis, scale=b.math("SUBTRACT", 1.0, has)).outputs["Vector"]).outputs["Vector"]
+    along = _vm(b, "DOT_PRODUCT", co, g).outputs["Value"]
+    alongv = _vm(b, "SCALE", g, scale=along).outputs["Vector"]
+    perp = _vm(b, "SUBTRACT", co, alongv).outputs["Vector"]
+    r = _vm(b, "LENGTH", perp).outputs["Value"]
+    sq = _vm(b, "ADD", perp, _vm(b, "SCALE", alongv, scale=0.1).outputs["Vector"]).outputs["Vector"]
+    warp = b.n("ShaderNodeTexNoise", Vector=sq, Scale=5.0, Detail=3.0)
+    stk = b.n("ShaderNodeTexNoise", Vector=sq, Scale=streak, Detail=4.0, Roughness=0.55)
+    fine = b.n("ShaderNodeTexNoise", Vector=sq, Scale=240.0, Detail=3.0)
+    fleck = b.n("ShaderNodeTexVoronoi", Vector=sq, Scale=110.0, _feature="F1")
+    rd = b.math("ADD", b.math("MULTIPLY", r, ring), b.math("MULTIPLY", warp.outputs["Fac"], 3.0))
+    wave = b.math("ADD", 0.5, b.math("MULTIPLY", b.math("SINE", b.math("MULTIPLY", rd, 6.2832)), 0.5))
+    line = b.math("POWER", wave, 6.0)
+    fac = b.math("ADD", b.math("MULTIPLY", stk.outputs["Fac"], 0.66), b.math("MULTIPLY", line, 0.16))
+    fac = b.math("ADD", fac, b.math("MULTIPLY", fine.outputs["Fac"], 0.12))
+    col = b.ramp(fac, [(0.32, light), (0.68, dark)])
+    fl = b.math("LESS_THAN", fleck.outputs["Distance"], 0.05)
+    col = b.mix_rgb(b.math("MULTIPLY", fl, 0.3), col, tuple(min(1, c * 1.15) for c in light))
+    # each object's boards come from a slightly different log
+    oi = b.n("ShaderNodeObjectInfo")
+    tint = b.math("ADD", 0.94, b.math("MULTIPLY", oi.outputs["Random"], 0.12))
+    tn = b.n("ShaderNodeMix", _data_type="RGBA", _blend_type="MULTIPLY")
+    tn.inputs[0].default_value = 1.0
+    b.link(col, tn.inputs[6])
+    cc = b.n("ShaderNodeCombineXYZ")
+    for k in ("X", "Y", "Z"):
+        b.link(tint, cc.inputs[k])
+    b.link(cc.outputs[0], tn.inputs[7])
+    hgt = b.math("ADD", b.math("MULTIPLY", line, 0.6), b.math("MULTIPLY", fine.outputs["Fac"], 0.4))
+    b.principled(Base_Color=tn.outputs[2], Roughness=b.math("ADD", rough, b.math("MULTIPLY", line, 0.08)),
+                 Normal=b.bump(hgt, 0.10, 0.002), Coat_Weight=0.08, Coat_Roughness=0.3)
     return m
 
 
@@ -319,7 +386,10 @@ def build_all():
         "fascia": bronze,
         "bronze": bronze,
         "glass": glass(),
-        "oak": oak(),
+        # door leaves: vertical grain (local Z of each leaf). Ring grain about the leaf's width axis
+        # read as corrugated stripes when the tour passes the open front door at a grazing angle.
+        "oak": oak_grain("OakDoor", light=(0.66, 0.52, 0.36), dark=(0.45, 0.335, 0.22), rough=0.45,
+                         default_axis=(0.0, 0.0, 1.0)),
         "oak_exterior": oak("OakExterior", light=(0.56, 0.45, 0.33), dark=(0.40, 0.31, 0.22), axis="Y", coord="World", rough=0.6),
         "ground": dry_ground(),
         "gravel": gravel(),

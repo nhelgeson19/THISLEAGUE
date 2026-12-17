@@ -3,9 +3,10 @@ __pycache__/
 out.json
 
 # Blender / render scratch
+# .blend files are committed while under 50 MB (house.blend and tour.blend are ~19 MB).
+# Any .blend that grows past 50 MB gets listed here by name; regenerate with scripts/build_scene.py
+# and scripts/build_tour.py (see README).
 *.blend1
-*.blend
-!scene/*.small.blend
 textures/
 renders/tmp/
 renders/tour/frames/

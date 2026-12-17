@@ -153,7 +153,8 @@ def _frame_parts(name, W, s, h, n, y_f, col, mats, out_sign):
     return parts, glass
 
 
-def _slider_parts(name, W, s, h, n, y_f, col):
+def _slider_parts(name, W, s, h, n, y_f, col, open_panels=None):
+    """open_panels: {panel_index: fraction} slides that panel toward -x over its neighbour."""
     fw, fd = SLIDER_FW, SLIDER_FD
     parts, glass = [], []
     fy0, fy1 = y_f - fd / 2, y_f + fd / 2
@@ -166,7 +167,7 @@ def _slider_parts(name, W, s, h, n, y_f, col):
     pw = (inner + (n - 1) * ov) / n
     st, rl, pd = 0.045, 0.06, 0.045
     for k in range(n):
-        px0 = fw + k * (pw - ov)
+        px0 = fw + k * (pw - ov) - float((open_panels or {}).get(str(k), 0.0)) * (pw - ov)
         px1 = px0 + pw
         off = 0.03 if k % 2 == 0 else -0.03
         py0, py1 = y_f + off - pd / 2, y_f + off + pd / 2
@@ -196,7 +197,7 @@ def build_windows(spec, mats, col):
         n = o.get("panels", 1)
         if o["type"] == "slider":
             y_f = ys * (th / 2 - SLIDER_FD / 2 - 0.03)
-            parts, glass = _slider_parts(f"Win_{o['id']}", W, s, h, n, y_f, col)
+            parts, glass = _slider_parts(f"Win_{o['id']}", W, s, h, n, y_f, col, o.get("open_panels"))
         else:
             y_f = ys * (th / 2 - FRAME_FD / 2 - 0.06)
             parts, glass = _frame_parts(f"Win_{o['id']}", W, s, h, n, y_f, col, mats, ys)
