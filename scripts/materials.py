@@ -296,7 +296,7 @@ def soil():
     pos = b.position()
     v = b.n("ShaderNodeTexVoronoi", Vector=pos, Scale=45.0)
     nz = b.n("ShaderNodeTexNoise", Vector=pos, Scale=8.0, Detail=8.0)
-    col = b.ramp(nz.outputs["Fac"], [(0.3, (0.05, 0.035, 0.025)), (0.7, (0.12, 0.085, 0.055))])
+    col = b.ramp(nz.outputs["Fac"], [(0.3, (0.11, 0.08, 0.055)), (0.7, (0.22, 0.16, 0.10))])
     b.principled(Base_Color=col, Roughness=0.95, Normal=b.bump(v.outputs["Distance"], 0.6, 0.01))
     return m
 

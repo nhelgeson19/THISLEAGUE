@@ -165,16 +165,26 @@ def draw(spec, out_base):
     ax.text(5.2, 11.5, "ENTRY WALK", fontsize=6, ha="center", rotation=90, color="#6b6760")
     ax.text(10.0, 15.8, "SIDEWALK / STREET", fontsize=6.5, ha="center", color="#888")
 
-    # outdoor furniture from the furniture list, if present
-    for it in spec.get("furniture", []):
-        if it.get("zone") != "garden":
+    # outdoor furniture, stepping pads, fences
+    for it in site.get("outdoor", []):
+        if it["type"] == "stepping_pads":
+            sx, sy = it["size"]
+            for (x, y) in it["pts"]:
+                ax.add_patch(Rectangle((x - sx / 2, y - sy / 2), sx, sy, fc="#cfccc5", ec="#9b978f", lw=0.4))
             continue
         x, y = it["pos"]
         sx, sy = it["size"][0], it["size"][1]
-        rot = it.get("rot", 0)
-        if rot % 180 == 90:
-            sx, sy = sy, sx
         ax.add_patch(Rectangle((x - sx / 2, y - sy / 2), sx, sy, fc="#c9a77c", ec="#8b6a43", lw=0.5))
+        if it["type"] == "outdoor_table":
+            per = it.get("chairs", 6) // 2
+            for i in range(per):
+                cx = x + (i - (per - 1) / 2) * 0.66
+                for side in (-1, 1):
+                    cy = y + side * (sy / 2 + 0.12)
+                    ax.add_patch(Rectangle((cx - 0.24, cy - 0.26), 0.48, 0.52, fc="none", ec="#8b6a43", lw=0.4))
+    for f in site.get("fences", []):
+        (xa, ya), (xb, yb) = f["a"], f["b"]
+        ax.plot([xa, xb], [ya, yb], color="#8b6a43", lw=1.0, ls=(0, (1, 1)))
 
     # ---- dimensions ------------------------------------------------------------------------
     fp = S.footprint_poly(spec)

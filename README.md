@@ -97,3 +97,31 @@ iterated by inspecting the renders and a geometry check.
   and reads as a solid poché.
 - Open issue: at 10° the west garden wall shades almost the whole garden floor. Facades, the upper
   glass and the future tree canopies get sun. I'm keeping it and judging again once there are plants.
+
+### Phase 4 — garden and site
+- `scripts/landscaping.py` builds everything from code. Multi-trunk trees grow a branch skeleton
+  inside an ellipsoidal crown, then fill the crown with leaf clusters. Each cluster sits near a
+  branch point and joins it with a twig, so none float. The module also makes clumping grasses with
+  upright plumes (in the spirit of Karl Foerster), Western sword ferns with individual pinnae,
+  low sedges and a dry front meadow. Ferns favor the shade near walls. Plants keep clear of walls,
+  and a plant shrinks when it is too close. Branches and leaves steer around the garden walls. The
+  rest is granite boulders, 6 mm steel bed edging, concrete stepping pads, a 3.2 m oak and concrete
+  bench, a teak table with six slatted chairs, cedar fences on the side and rear lot lines, and 30
+  coast-live-oak context trees instanced from 3 prototypes. That makes 1,418 plants placed as
+  linked duplicates, about 4.6 M instanced triangles, and a 4 s build.
+- Iterations, all driven by the renders:
+  1. The first trees grew leaves only at the branch tips and read as saplings.
+  2. Adding a branching level made it worse, with bare twigs poking far out of the crown.
+  3. The crown envelope plus skeleton-anchored clusters fixed it. I look-devved this on an
+     isolated test before putting it back in the scene.
+  4. The beds started at 6–7 plants/m² on near-black mulch and looked bald. They now run 11–12
+     plants/m² with lighter soil and more sedge filler.
+  5. The front meadow plumes looked like a wheat field, so most were cut and the meadow sits on dry
+     ground instead of mulch.
+  6. A flat empty horizon showed behind the house, which the fences and extra oaks now close.
+- Checks: the checker caught branches of T1 and T3 through the garden walls, two clumps clipping the
+  walls, and T3 leaves on the south wall's cap. All were fixed in the generator, not by moving
+  things by hand. The current result is 0 issues.
+- As predicted in phase 3, the 10° sun leaves the garden floor in cool shade while the canopies,
+  the wing's west face and the upper glass catch warm light. It reads like a real late-October
+  garden, so I'm keeping it.
